@@ -1,57 +1,49 @@
-# Typecho-Theme-MeaWord
-一款体现文字美感的极简主题
+# Typecho-Theme-MeaWord (Dev Custom Edition)
 
-> 💖文字本身就已经很美了~
+> 本项目为基于 [Meayair/Typecho-Theme-MeaWord](https://github.com/Meayair/Typecho-Theme-MeaWord) 二次开发的自定义分支 (dev)。  
+> 继承原主题“体现文字美感”的极简设计理念，并针对个人博客需求进行了深度扩展与交互增强。
 
-## 概览
+---
 
+## 💖 开发者分支 (Dev) 扩展特性
 
-MeaWord是一款体现文字美感的极简主题，在大多数主题中，图片都都是体现主题美感的核心，但是这似乎把博客的重心从打磨文字偏向了寻找漂亮的图片，对此我希望这个主题能然我们专注于写作的同时依然保证网站美感。
+在原主题极简美感的基础上，本分支进行了以下定制与增强：
 
-![](https://www.bawge.com/usr/themes/MeaWord/screenshot.png)
-> 演示站点：[黑白阁](https://www.bawge.com)，介绍文章：[MeaWord -- 一款体现文字美感的极简主题](https://www.bawge.com/archives/63.html)。
+- **专属动态页面**：新增“命苦 TV 语录”等自定义单页与动态卡片组件。
+- **顶栏交互增强**：在 `.nei_top` 区域注入了物理碰撞颜文字漂浮特效，提升页面趣味性。
+- **暗色模式细节优化**：适配全站动态组件在 Dark Mode 下的色彩与高亮表现。
+- **样式与布局微调**：进一步优化了内页排版与文字阅读体验。
 
-## 特性
-* 响应式设计，多段适配。
-* ajax自动加载（可后台控制）
-* 自动截取标题首个文字作为列表中的文章背景。
-* cover图片作为列表中的文章背景
-* 后台配置文章首页轮播。
-* 后台编辑器优化。
-* 归档页单页设计。
-* 友情链接模块内置到编辑器中。
-* 适配夜间模式。
-* 自行挖掘...
+---
 
-近期`预计`开发功能：
+## 📖 原主题特性 (MeaWord)
 
-- [ ] 后台获取豆瓣电影，豆瓣图书信息
-- [x] 自定义主题色
-- [ ] 自定义文章列表版式
+MeaWord 是一款旨在让我们专注于写作的同时依然保证网站美感的极简主题：
 
-## 使用方法
+- **响应式设计**：多端自适应布局。
+- **Ajax 加载**：支持无刷新自动加载（后台可控）。
+- **个性化文章背景**：支持自动截取标题首字或使用 Cover 封面作为列表背景。
+- **首页轮播 & 归档**：后台配置文章首页轮播，内置归档单页设计。
+- **编辑器优化**：内置友情链接模块等方便排版的增强功能。
+- **夜间模式**：全站原生适配夜间模式切换。
 
-文档正在飞速攥写中...
+---
 
-## 二次开发
+## 🚀 安装与使用
 
-针对这里的主题版本，允许二次开发，不过如果你要定制自己的版本，还是希望能够留下本主题的名字。如果你对自己的更改很满意，欢迎提出 Pull Request。
+1. 下载本仓库代码，将文件夹重命名为 `MeaWord`。
+2. 上传至 Typecho 的 `/usr/themes/` 目录下。
+3. 登录 Typecho 后台，在“控制台 - 外观”中启用该主题。
 
-## 更新日志
+---
 
-## 鸣谢
+## 🤝 鸣谢与版权声明 (Credits & License)
 
-### 开源项目
+- **原作者**：[Meayair](https://github.com/Meayair)（感谢原作者带来如此出色的极简主题）
+- **原项目地址**：[Meayair/Typecho-Theme-MeaWord](https://github.com/Meayair/Typecho-Theme-MeaWord)
+- **开源协议**：本项目沿用 [MIT License](LICENSE)。你可以自由使用和修改，但请保留原作者及二次开发者的署名。
 
-[JQuery](https://github.com/jquery/jquery) | [bootstrap](https://github.com/twbs/bootstrap) 
+---
 
-## License
-
-MIT © [Meayair](https://github.com/Meayair)
-
-## 打赏一下
-
-如果觉得主题制作的不错，不如使用微信扫一扫，请作者喝杯咖啡~~
-
-![](https://www.bawge.com/usr/themes/MeaWord/good.png)
-
+### 打赏原作者
+如果你喜欢这个主题的基础架构，欢迎请原作者喝杯咖啡。
