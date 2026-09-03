@@ -23,15 +23,17 @@ function switchDarkMode() {
 $(window).scroll(function () {
   if ($(window).scrollTop() > 900) {
     $('.headbox').addClass('fixednav');
+    $('.post-toc').addClass('toc-scrolled');
   }
   else {
     $('.headbox').removeClass('fixednav');
+    $('.post-toc').removeClass('toc-scrolled');
   }
 });
 
 
 
-//table预设calss
+//table预设class
 $('.meapost table').addClass("table");
 
 
@@ -64,7 +66,7 @@ document.addEventListener("scroll", handleScroll);
 
 //锚点
 $(function () {
-  $('a[href^="#"]').click(function () {
+  $('a[href^="#"]').not('.toc-link').click(function () {
     var speed = 10;
     var href = $(this).attr("href");
     var target = $(href == "#" || href == "" ? 'html' : href);

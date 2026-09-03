@@ -56,6 +56,35 @@
 <script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/bootstrap.min.js'); ?>" id="bootstrap-js"></script>
 <script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/ajax-scroll.js'); ?>" id="ajax-scroll-js"></script>
 <script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/main.js?ver=2.0.1.2'); ?>" id="main-js"></script>
+<?php if($this->is('post')):?>
+<script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/tocbot.min.js'); ?>"></script>
+<script>
+// 为文章内标题生成唯一id（tocbot依赖标题id来生成锚点链接）
+(function() {
+    var headings = document.querySelectorAll('.js-toc-content h1, .js-toc-content h2, .js-toc-content h3, .js-toc-content h4');
+    headings.forEach(function(h, i) {
+        if (!h.id) {
+            h.id = 'toc-heading-' + i;
+        }
+    });
+})();
+
+// 初始化文章目录导航
+tocbot.init({
+    tocSelector: '.js-toc',
+    contentSelector: '.js-toc-content',
+    headingSelector: 'h1, h2, h3, h4',
+    scrollSmooth: true,
+    scrollSmoothDuration: 420,
+    scrollSmoothOffset: -200,
+    activeLinkClass: 'is-active-link',
+    activeListItemClass: 'is-active-li',
+    collapseDepth: 4,
+    throttleTimeout: 50,
+    headingsOffset: 200
+});
+</script>
+<?php endif;?>
 <script>
 <?php if($this->options->needAjaxScroll && ($this->is('index')||$this->is('archive')||$this->is('category')||$this->is('tag')||$this->is('search'))):?>
 // ajax-scroll

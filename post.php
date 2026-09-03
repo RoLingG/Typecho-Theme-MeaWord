@@ -20,9 +20,10 @@ $this->need('common/header.php');
                     <span><?php $this->date(); ?></span>
                 </div>
             </div>
-			<article class="meapost">
+			<article class="meapost js-toc-content">
                 <?php $this->content(); ?>
 			</article>
+			<nav class="post-toc js-toc"></nav>
             <div class="post_tag">           
                  <div class="mt-4"><i class="iconfont icon-tags"></i><?php $this->tags('', true, '<span>暂无标签</span>'); ?></div>
             </div>

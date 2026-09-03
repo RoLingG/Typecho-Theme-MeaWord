@@ -1,0 +1,311 @@
+/* ============================================================
+  命苦TV随机语录 —— 主题文件（可选引入）
+  ------------------------------------------------------------
+  script.js 检测到本文件（id="mingku-quote-theme"）时跳过内建样式注入，
+  默认暖金深色，浅色给挂载点外层加 class="mkq-theme-light"，
+  在你自己的 CSS 里覆盖 --mkq-* 变量即可定制，作用域仅 #mingku-quote。
+  ============================================================ */
+
+/* 主题一，暖金深色（默认） */
+#mingku-quote {
+  /* 卡片 */
+  --mkq-card-bg: linear-gradient(165deg, rgba(38, 46, 64, 0.72), rgba(25, 31, 45, 0.82));
+  --mkq-card-border: rgba(255, 255, 255, 0.12);
+  --mkq-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.25);
+  --mkq-radius: 22px;
+  --mkq-padding: 44px 40px 30px;
+  --mkq-width: 520px;   /* 固定宽，任何内容都不改变卡片尺寸 */
+  --mkq-height: 330px;  /* 固定高，单句与对话共用，切换不形变 */
+  --mkq-font: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+  /* 正文 */
+  --mkq-text-color: #f3f4f8;
+  --mkq-text-size: 20px;     /* 单句字号 */
+  --mkq-volume: 1.75;
+  --mkq-max-lines: 4;        /* 单句最大行数，超出省略号截断 */
+  --mkq-dialogue-size: 16px; /* 对话气泡字号 */
+
+  /* 角色名配色 */
+  --mkq-role-14: #fbbf24;
+  --mkq-role-gudaba: #f472b6;
+  --mkq-role-other: #93c5fd;
+
+  /* 元信息（角色 · 出处） */
+  --mkq-author-color: rgba(243, 244, 248, 0.55);
+  --mkq-author-size: 14px;
+
+  /* 引号装饰 */
+  --mkq-quote-mark: rgba(251, 191, 36, 0.6);
+
+  /* 换一句按钮 */
+  --mkq-accent: linear-gradient(135deg, #fbbf24, #f59e0b);
+  --mkq-accent-text: #3b2c05;
+  --mkq-accent-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+
+  /* 对话里对面（左）气泡，发丝描边玻璃 */
+  --mkq-bubble-other-bg: rgba(255, 255, 255, 0.08);
+  --mkq-bubble-other-border: rgba(255, 255, 255, 0.12);
+  --mkq-bubble-other-color: #f3f4f8;
+}
+
+/* 主题二，浅色，外层加 .mkq-theme-light 启用 */
+.mkq-theme-light #mingku-quote {
+  --mkq-card-bg: linear-gradient(160deg, #ffffff, #faf6f0);
+  --mkq-card-border: #eceef1;
+  --mkq-shadow: 0 18px 44px rgba(31, 38, 60, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.02);
+  --mkq-radius: 22px;
+  --mkq-padding: 44px 40px 30px;
+  --mkq-width: 520px;
+  --mkq-height: 330px;
+
+  --mkq-text-color: #30333b;
+  --mkq-text-size: 20px;
+  --mkq-volume: 1.75;
+  --mkq-max-lines: 4;
+  --mkq-dialogue-size: 16px;
+
+  /* 对面气泡用浅灰实底 */
+  --mkq-bubble-other-bg: #f1f2f6;
+  --mkq-bubble-other-border: #e5e7eb;
+  --mkq-bubble-other-color: #30333b;
+
+  /* 角色名取深色系保证浅底可读 */
+  --mkq-role-14: #b45309;
+  --mkq-role-gudaba: #db2777;
+  --mkq-role-other: #2563eb;
+
+  --mkq-author-color: #9aa1ac;
+  --mkq-author-size: 14px;
+
+  --mkq-quote-mark: #fb923c;
+
+  --mkq-accent: linear-gradient(135deg, #ff9a3c, #ff6a3c);
+  --mkq-accent-text: #ffffff;
+  --mkq-accent-shadow: 0 8px 22px rgba(255, 122, 60, 0.28);
+}
+
+/* 组件结构，两套主题共用，全靠变量驱动 */
+#mingku-quote {
+  font-family: var(--mkq-font);
+}
+
+/* 卡片给死宽高，正文区 flex:1 弹性吸收，内容再多也只裁剪不撑开，保证恒定不形变 */
+#mingku-quote .mkq-card {
+  width: var(--mkq-width, 520px);
+  height: var(--mkq-height, 330px);
+  max-width: 100%; /* 父容器更窄时收窄，避免横向溢出 */
+  margin: 0 auto;
+  padding: var(--mkq-padding);
+  border-radius: var(--mkq-radius);
+  background: var(--mkq-card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--mkq-card-border);
+  box-shadow: var(--mkq-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  color: var(--mkq-text-color);
+  text-align: center;
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#mingku-quote .mkq-card *,
+#mingku-quote .mkq-card *::before,
+#mingku-quote .mkq-card *::after {
+  box-sizing: border-box;
+}
+
+/* 引号装饰是固定段，不参与伸缩 */
+#mingku-quote .mkq-quote-mark {
+  flex: 0 0 auto;
+  font-size: 76px;
+  line-height: 0.5;
+  color: var(--mkq-quote-mark);
+  font-family: Georgia, serif;
+  margin: 0 0 6px;
+  user-select: none;
+}
+
+/* 正文区弹性吸收剩余高度，内容垂直居中 */
+#mingku-quote .mkq-text-area {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin: 0 0 26px;
+}
+
+/* 单句正文超出用 line-clamp 截断 */
+#mingku-quote .mkq-text {
+  width: 100%;
+  min-width: 0;
+  font-size: var(--mkq-text-size);
+  line-height: var(--mkq-volume);
+  letter-spacing: 1px;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--mkq-max-lines);
+  overflow: hidden;
+}
+
+/* 对话模式，14酱 在右侧，对面角色在左，共用卡片高度不变形 */
+#mingku-quote .mkq-turn {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  text-align: left;
+}
+#mingku-quote .mkq-turn-own {
+  justify-content: flex-end;
+}
+#mingku-quote .mkq-turn-other {
+  justify-content: flex-start;
+}
+#mingku-quote .mkq-bubble {
+  max-width: 82%;
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: var(--mkq-dialogue-size, var(--mkq-text-size));
+  line-height: 1.55;
+  letter-spacing: 0.5px;
+  word-break: break-word;
+}
+/* 自己的气泡，暖金渐变实底，右下燕尾 */
+#mingku-quote .mkq-turn-own .mkq-bubble {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #3b2c05;
+  border-bottom-right-radius: 4px;
+}
+/* 对面的气泡，深色用玻璃描边，浅色用浅灰实底，左下燕尾 */
+#mingku-quote .mkq-turn-other .mkq-bubble {
+  background: var(--mkq-bubble-other-bg);
+  border: 1px solid var(--mkq-bubble-other-border);
+  color: var(--mkq-bubble-other-color);
+  border-bottom-left-radius: 4px;
+}
+#mingku-quote .mkq-turn + .mkq-turn {
+  margin-top: 10px;
+}
+#mingku-quote .mkq-bubble .mkq-role {
+  font-size: 0.9em;
+}
+/* 角色名后接全角冒号，颜色随角色名 */
+#mingku-quote .mkq-bubble .mkq-role::after {
+  content: "：";
+  margin: 0 4px 0 2px;
+}
+/* 自己气泡内角色名与正文同色，避免金底上金字号看不清 */
+#mingku-quote .mkq-turn-own .mkq-bubble .mkq-role {
+  color: #3b2c05;
+}
+
+/* 角色名配色 */
+#mingku-quote .mkq-role {
+  font-weight: 600;
+}
+#mingku-quote .mkq-role[data-role="14酱"] { color: var(--mkq-role-14); }
+#mingku-quote .mkq-role[data-role="咕哒白"] { color: var(--mkq-role-gudaba); }
+#mingku-quote .mkq-role[data-role="他人"] { color: var(--mkq-role-other); }
+
+/* 底部元信息（角色 · 出处） */
+#mingku-quote .mkq-meta-sep {
+  margin: 0 6px;
+}
+#mingku-quote .mkq-source {
+  color: var(--mkq-author-color);
+}
+#mingku-quote .mkq-author .mkq-role {
+  font-size: var(--mkq-author-size);
+}
+
+/* 底部行是固定段，不参与伸缩 */
+#mingku-quote .mkq-bottom {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-top: 1px solid var(--mkq-card-border);
+  padding-top: 16px;
+}
+#mingku-quote .mkq-author {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--mkq-author-size);
+  color: var(--mkq-author-color);
+  /* 长标题省略号截断，不换行 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 换一句按钮悬浮卡片右上角，不与底部出处争行 */
+#mingku-quote .mkq-refresh {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  font-size: 14px;
+  color: var(--mkq-accent-text);
+  background: var(--mkq-accent);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+#mingku-quote .mkq-refresh:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--mkq-accent-shadow), 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+#mingku-quote .mkq-refresh:active {
+  transform: translateY(0);
+}
+#mingku-quote .mkq-refresh-icon {
+  display: inline-block;
+  line-height: 1;
+  font-size: 16px;
+}
+/* 点击时图标旋转一圈 */
+#mingku-quote .mkq-refresh.mkq-spinning .mkq-refresh-icon {
+  animation: mkq_spin 0.5s ease;
+}
+
+/* 切换动效，从两边收拢再从中间展开，正文与元信息同步 */
+#mingku-quote .mkq-text-area.mkq-exit,
+#mingku-quote .mkq-author.mkq-exit {
+  animation: mkq_exit 0.26s ease forwards;
+  transform-origin: center;
+}
+#mingku-quote .mkq-text-area.mkq-enter,
+#mingku-quote .mkq-author.mkq-enter {
+  animation: mkq_enter 0.4s ease;
+  transform-origin: center;
+}
+@keyframes mkq_exit {
+  from { opacity: 1; transform: scaleX(1); }
+  to   { opacity: 0; transform: scaleX(0); }
+}
+@keyframes mkq_enter {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+@keyframes mkq_spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 小屏适配 */
+@media (max-width: 480px) {
+  #mingku-quote { --mkq-text-size: 17px; --mkq-padding: 34px 26px 24px; }
+}
