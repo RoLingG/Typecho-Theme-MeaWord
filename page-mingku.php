@@ -150,6 +150,16 @@ html.dark .mk-source-tag { color: #64748b; }
 </style>
 
 <script>
+document.addEventListener('keydown', function(e) {
+  if (e.code !== 'Space' || e.target !== document.body || e.defaultPrevented ||
+      e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+  const refresh = document.querySelector('#mingku-quote .mkq-refresh');
+  if (!refresh) return;
+  e.preventDefault();
+  if (!e.repeat) refresh.click();
+});
+
 document.addEventListener('DOMContentLoaded', function() {
   // 核心破框注入：向上查找并捕获 header/页面的 .nei_top 容器
   const neiTop = document.querySelector('.nei_top');

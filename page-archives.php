@@ -1,43 +1,55 @@
 <?php
 /**
- * 命苦TV语录
+ * 归档页面
  *
  * @package custom
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
 $this->need('common/header.php');
 ?>
-<section class="post-loop mingku-page-container">
+<section class="post-loop">
     <div class="container">
-        <!-- 顶部标题区轻量化 -->
-        <div class="mingku-header">
-            <h1 class="mingku-title">命苦<span>TV</span></h1>
-            <p class="mingku-subtitle">生活击倒了我，顺便在地上睡了一觉</p>
-        </div>
-
-        <!-- 语录核心卡片挂载点 -->
-        <div id="mingku-quote"></div>
-
-        <!-- 底部快捷操作提示 -->
-        <div class="mingku-shortcuts">
-            <span>💡 提示：也可以按下 <kbd>Space 空格键</kbd> 换一句</span>
+        <div class="post-box">
+            <div class="post-box-txt">
+                <h3 class="latest_post">归档</h3>
+            </div>
+            <?php $this->widget("Widget_Metas_Tag_Cloud", "sort=mid&ignoreZeroCount=1&desc=0")->to($tags);
+            if ($tags->have()): ?>
+            <div id="tags" class="mod-archive-name">标签</div>
+            <ul class="mod-archive-list">
+                <?php while ($tags->next()): ?>
+                    <li class="li-inline">
+                        <a href="<?php $tags->permalink(); ?>" rel="tag" title="<?php $tags->name(); ?>">
+                            <?php $tags->name(); ?><span>(<?php $tags->count(); ?>)</span>
+                        </a>
+                    </li>
+                <?php endwhile; ?>
+            </ul>
+            <?php endif;?>
+            <?php $this->widget("Widget_Metas_Category_List")->to($categories); ?>
+            <?php if ($categories->have()): ?>
+            <div id="category" class="mod-archive-name">分类</div>
+            <ul class="mod-archive-list">
+                <?php while ($categories->next()): ?>
+                    <li class="li-inline">
+                        <a href="<?php $categories->permalink(); ?>" rel="category" title="<?php $categories->name(); ?>">
+                            <?php $categories->name(); ?><span>(<?php $categories->count(); ?>)</span>
+                        </a>
+                    </li>
+                <?php endwhile; ?>
+            </ul>
+            <?php endif; ?>
+            <?php foreach (getArchives($this) as $year => $archives_year) { ?>
+            <div id="year-<?php echo $year;?>" class="mod-archive-name"><?php echo $year;?></div>
+            <ul class="mod-archive-list">
+                <?php foreach ($archives_year as $timestamp => $archive) { ?>
+                    <li id="post-<?php echo (int) $archive['cid']; ?>">
+                        <time class="mod-archive-time text-nowrap me-4" datetime="<?php echo date('c', $timestamp); ?>"><?php echo date('m-d', $timestamp); ?></time><a href="<?php echo htmlspecialchars($archive['permalink'], ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($archive['title'], ENT_QUOTES, 'UTF-8', false); ?></a>
+                    </li>
+                <?php } ?>
+            </ul>
+            <?php }?>
         </div>
     </div>
 </section>
-
-<link rel='stylesheet' id='mingku-quote-theme' href='<?php $this->options->themeUrl('assets/mingku-quotes/style.css?ver=2.0.0'); ?>' type='text/css' media='all' />
-<script type="text/javascript" src="<?php $this->options->themeUrl('assets/mingku-quotes/quotes-data.js'); ?>"></script>
-<script type="text/javascript" src="<?php $this->options->themeUrl('assets/mingku-quotes/script.js?ver=2.0.0'); ?>"></script>
-
-<script>
-// 支持按空格键快速切换
-document.addEventListener('keydown', function(e) {
-    if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA') {
-        e.preventDefault();
-        var btn = document.querySelector('.mkq-refresh');
-        if (btn) btn.click();
-    }
-});
-</script>
-
 <?php $this->need('common/footer.php');?>
