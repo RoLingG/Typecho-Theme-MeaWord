@@ -336,12 +336,18 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
     color: #fff;
     background: none;
     border: none;
-    display: inline-block;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
     cursor: pointer;
-    padding: 8px 15px;
+    padding: 0;
+    line-height: 1;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
-.head_top .top_icon .top_icon_btn i {}
+.head_top .top_icon .top_icon_btn i {display:block;line-height:1}
 
 .head_top .top_icon .top_icon_btn:hover {
     background: #0000001a;

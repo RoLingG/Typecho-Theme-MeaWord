@@ -147,10 +147,8 @@
    const entry=home ? link?.closest('.home-entry') : document.querySelector('.post_head_title')
    // Match the actual permalink, without assumptions about Typecho's route format.
    const matches=home ? !!link : other?.getState?.()?.meaPost===location.href.split('#')[0]
-   if(reduced.matches || !matches || !entry){
-     vt.skipTransition()
-     return
-   }
+   if(reduced.matches){vt.skipTransition();return}
+   if(!matches || !entry)return
    const heading=entry.querySelector(home?'h2':'h1')
    const full=heading.querySelector('.title-full')
    const title=full && getComputedStyle(full).visibility==='visible' &&
