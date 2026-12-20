@@ -338,6 +338,8 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
     border: none;
     display: grid;
     place-items: center;
+    align-items: center;
+    justify-content: center;
     width: 42px;
     height: 42px;
     border-radius: 50%;
@@ -347,7 +349,7 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
     transition: background-color .2s ease, color .2s ease, transform .2s ease;
 }
 
-.head_top .top_icon .top_icon_btn i {display:block;line-height:1}
+.head_top .top_icon .top_icon_btn i {line-height:1}
 
 .head_top .top_icon .top_icon_btn:hover {
     background: #0000001a;
@@ -355,7 +357,7 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
 
 /*nav*/
 .header-menu {
-    margin-right: 20px;
+    margin-right: 10px;
 }
 
 .header-menu .header-menu-ul {
@@ -365,18 +367,40 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
 .header-menu .header-menu-ul li {
     display: inline-block;
     position: relative;
+    border-radius: 0;
+    transition: background-color .22s ease;
 }
 
 .header-menu .header-menu-ul li:hover {
-    background: #ffffff24;
+    background: #ffffff1c;
 }
 
 .header-menu .header-menu-ul li a {
-    padding: 10px 18px;
+    padding: 10px 15px;
     display: block;
+    position: relative;
     font-size: 12px;
     color: #fff;
 }
+
+.header-menu .header-menu-ul li a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    right: auto;
+    width: 20px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    transition: transform .22s ease;
+}
+
+.header-menu .header-menu-ul li:is(:hover,.current-menu-item,.current-menu-parent,.current-menu-ancestor) a::after,
+.header-menu .header-menu-ul li:has(> a:focus-visible) a::after {opacity:.72;transform:translateX(-50%) scaleX(1)}
 
 .header-menu .header-menu-ul li .sub-menu {
     display: none;
@@ -443,7 +467,7 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
 .header-menu .header-menu-ul li.current-menu-item,
 .header-menu .header-menu-ul li.current-menu-parent,
 .header-menu .header-menu-ul li.current-menu-ancestor {
-    background: #00000014;
+    background: transparent;
 }
 
 @media (max-width:992px) {

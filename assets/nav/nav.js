@@ -128,6 +128,7 @@
    cancel();
    sheet.classList.remove('active');
    const button=sheet===finder?find:browse;
+   if(sheet===finder)button.classList.add('collapsed');
    button.setAttribute('aria-expanded','false');
    const finish=()=>{
      if(opened!==sheet||sheet.classList.contains('active'))return;
@@ -143,6 +144,7 @@
    opened=sheet;
    if(sheet===finder){filter()}
    const button=sheet===finder?find:browse;
+   if(sheet===finder)button.classList.remove('collapsed');
    button.setAttribute('aria-expanded','true');
    if(!sheet.open)sheet.showModal();
    void sheet.offsetWidth;

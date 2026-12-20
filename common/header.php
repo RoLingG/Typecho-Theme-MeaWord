@@ -25,7 +25,7 @@ try {
 <meta name='robots' content='max-image-preview:large' />
 <link rel='stylesheet' id='bootstrap-css' href='<?php $this->options->themeUrl('assets/css/bootstrap.min.css'); ?>' type='text/css' media='all' />
 <link rel='stylesheet' id='bifont-css' href='<?php $this->options->themeUrl('assets/css/bootstrap-icons.css'); ?>' type='text/css' media='all' />
-<link rel='stylesheet' id='stylecss-css' href='<?php $this->options->themeUrl('assets/css/style.css?ver=2.0.1.6'); ?>' type='text/css' media='all' />
+<link rel='stylesheet' id='stylecss-css' href='<?php $this->options->themeUrl('assets/css/style.css?ver=2.0.1.12'); ?>' type='text/css' media='all' />
 <?php if ($this->is('post') || $this->is('page')): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/css/comments.css?v=7'); ?>">
 <?php endif; ?>
@@ -56,7 +56,7 @@ try {
 <?php $meaNavIndex = function_exists('themeInit') ? $this->options->index : ''; ?>
 <?php if ($meaNavIndex): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/nav/style.css?v=2'); ?>">
-<script defer src="<?php $this->options->themeUrl('assets/nav/nav.js?v=2'); ?>"></script>
+<script defer src="<?php $this->options->themeUrl('assets/nav/nav.js?v=3'); ?>"></script>
 <?php endif; ?>
 <?php $this->header(); ?>
 <?php $bannerIdsArr = explode(",", $this->options->bannerIds);?>
