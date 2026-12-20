@@ -1,0 +1,110 @@
+#mea-shelf { --faint: #737774; --rule: #8883; z-index: 1; transition: background-color .5s; }
+.dark #mea-shelf { --faint: #aaa; color: #ddd; }
+#mea-shelf .post-box { top: -18px; margin-bottom: 64px; padding: 48px clamp(24px, 9vw, 160px) 80px; transition: background-color .5s,color .5s; }
+#mea-shelf .post-box-txt { margin: 0 0 14px; }
+#mea-shelf .latest_post { margin: 0; padding-bottom: 14px; }
+#mea-shelf .latest_post:after { background: var(--rule); }
+#mea-shelf nav { display:flex; justify-content:center; gap:32px; margin-top:12px; }
+#mea-shelf nav a { position:relative; padding:8px 4px; color:var(--faint); font-size:15px; letter-spacing:2px; transition:color .25s; }
+#mea-shelf nav a:after { content:""; position:absolute; inset:auto 0 0; height:3px; background:var(--bs-main); transform:scaleX(0); transition:transform .28s; }
+#mea-shelf nav a[aria-current=true] { color:inherit; }
+#mea-shelf nav a[aria-current=true]:after { transform:scaleX(1); }
+#mea-shelf .shelf-enter { animation:mea-shelf-in .32s ease-out; }
+@keyframes mea-shelf-in { from { opacity:0; transform:translateY(6px); } }
+#mea-shelf section { max-width:760px; margin:auto; }
+#mea-shelf article { display:flex; align-items:center; gap:clamp(22px,4vw,48px); padding:34px 0; position:relative; word-break:normal; overflow-wrap:anywhere; }
+#mea-shelf article + article { border-top:1px solid var(--rule); }
+.shelf-art { position:relative; flex:none; width:128px; aspect-ratio: 5/7; background:var(--bs-backguound); color:#647667; display:grid; place-items:center; box-shadow:0 4px 10px #121d181f,0 1px 2px #121d1826; font:italic 32px Georgia; transition:transform .3s,box-shadow .3s; }
+.shelf-art img,.shelf-art canvas { position:absolute; width:100%; height:100%; inset:0; object-fit:cover; }
+/* 相纸向外延伸，保留封面的采样尺寸，扫光只覆盖内侧。 */
+.shelf-art { --rim:5px; --paper:#fffdf6; --edge:#42382538; }
+.dark .shelf-art { --paper:#393c3a; --edge:#ffffff38; }
+.shelf-art::after {
+    content:""; position:absolute; inset:calc(-1 * var(--rim)); pointer-events:none;
+    border:var(--rim) solid var(--paper); outline:1px solid var(--edge);
+    box-shadow:inset 0 0 0 1px #2118001a,0 2px 4px #23221517;
+    transition:border-color .5s,outline-color .5s;
+}
+[data-group=game] .shelf-art { --rim:6px; width:43%; aspect-ratio:460/215; }
+.shelf-copy small,.shelf-copy div,.shelf-empty { font-size:13px; letter-spacing:.04em; color:var(--faint); }
+.shelf-copy h2 { color:inherit; font-size:clamp(19px,2vw,24px); line-height:1.4; font-weight:500; margin:6px 0; }
+.shelf-copy h2 a { color:inherit; text-decoration:none; }
+.shelf-copy h2 a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.shelf-copy h2 a:after { content:""; position:absolute; inset:0; z-index:1; }
+.shelf-copy p { font-size:15px; line-height:1.9; margin:18px 0 0; white-space:pre-line; opacity:.85; }
+.shelf-empty { text-align:center; padding-top:32px; }
+/* 只让背后的票根转动，封面保持正向。 */
+@media (hover:hover) and (pointer:fine) {
+    #mea-shelf article:has(a) { --pull:0px; --tilt:0deg; --lift:0px; --reveal:0; }
+    #mea-shelf article:has(a):hover {
+        --pull:clamp(16px,1.9vw,25px); --tilt:4deg; --lift:-4px; --reveal:1;
+    }
+    #mea-shelf [data-group=game] article { --tilt-limit:2deg; }
+    #mea-shelf article:has(a) .shelf-art {
+        isolation:isolate;
+        transform:translateY(var(--lift));
+    }
+    #mea-shelf article:has(a):hover .shelf-art {
+        box-shadow:0 12px 20px -6px #101a1855,0 2px 5px #121d1826;
+    }
+    #mea-shelf article:has(a) .shelf-art::before {
+        content:""; position:absolute; inset:4px 0 4px 8px; z-index:-1;
+        background:
+            repeating-linear-gradient(to bottom,#243a3466 0 3px,transparent 3px 6px) right 14px top/1px 100% no-repeat,
+            radial-gradient(circle,#243a3477 1.25px,transparent 1.6px) right 3px top/8px 8px repeat-y,
+            url("../img/texture.png") var(--bs-main);
+        box-shadow:0 3px 9px #121d1826;
+        opacity:var(--reveal); transform-origin:80% 70%;
+        transform:translate(var(--pull),5px) rotate(min(var(--tilt),var(--tilt-limit,4deg)));
+        transition:transform .4s cubic-bezier(.2,.75,.2,1.2),opacity .22s;
+    }
+    #mea-shelf article:has(a) .shelf-art::after {
+        background:linear-gradient(110deg,transparent 39%,#fff3 49%,transparent 59%) 100% 0/320% 100% no-repeat padding-box;
+    }
+    #mea-shelf article:has(a):hover .shelf-art::after {
+        background-position:0 0; transition:background-position .65s ease-out,border-color .5s,outline-color .5s;
+    }
+    #mea-shelf h2:has(a)::after {
+        content:""; display:inline-block; width:.62em; height:.62em; margin-left:.55em;
+        background:currentColor; color:color-mix(in srgb,var(--bs-main) 60%,currentColor);
+        clip-path:polygon(12% 0,100% 0,100% 88%,87% 88%,87% 22%,10% 100%,0 90%,78% 13%,12% 13%);
+        opacity:var(--reveal); transform:translate(-5px,5px);
+        transition:opacity .2s,transform .32s cubic-bezier(.2,.75,.2,1);
+    }
+    #mea-shelf article:hover h2:has(a)::after { transform:none; }
+}
+@media (hover:hover) and (max-width:767px) {
+    #mea-shelf article:has(a):hover { --pull:12px; --tilt:1deg; }
+    #mea-shelf [data-group=game] article:has(a):hover { --pull:18px; }
+}
+@media(max-width:767px) {
+    #mea-shelf .post-box { padding:32px 21px; }
+    #mea-shelf article { gap:18px; padding:24px 0; }
+    .shelf-art { width:31%; }
+    .shelf-copy p { margin-top:10px; font-size:14px; }
+    #mea-shelf [data-group=game] article { display:block; }
+    [data-group=game] .shelf-art { width:100%; margin-bottom:18px; }
+    #mea-shelf nav { gap:18px; }
+}
+.nei_top:has(#mea-scene) { transition:background-color .5s; }
+#mea-scene { display:block; height:132px; width:100%; margin:auto; }
+#mea-scene .evening, #mea-scene .game, #mea-scene .movie, #mea-scene[data-type=game] .snack,
+#mea-scene:is([data-type=game],[data-type=movie]) .tv { opacity:0; }
+.dark #mea-scene .evening, #mea-scene[data-type=game] .game,
+#mea-scene[data-type=movie] .movie { opacity:1; }
+#mea-scene g { transition:opacity .45s; }
+#mea-scene [data-gear], #mea-scene .snack { transition:none; }
+#mea-scene .reel { transform-box:fill-box; transform-origin:center; animation:mea-reel 6s linear infinite; }
+#mea-scene .cart { animation:mea-cart 7s linear infinite; }
+#mea-scene .pixel { animation:mea-hop 2.5s ease-in-out infinite; }
+#mea-scene .eyes { animation:mea-blink 6s infinite; }
+@keyframes mea-reel { to { transform:rotate(360deg) } }
+@keyframes mea-cart { from { transform:translateX(-42px) } to { transform:translateX(58px) } }
+@keyframes mea-hop { 0%,60%,100% { transform:translateY(0) } 80% { transform:translateY(-10px) } }
+@keyframes mea-blink { 0%,94%,98%,100% { opacity:1 } 96% { opacity:0 } }
+@media(prefers-reduced-motion:reduce) {
+    #mea-shelf *::before,#mea-shelf *::after { transition:none!important; }
+    #mea-shelf .shelf-art::before,#mea-shelf .shelf-art::after { display:none; }
+    #mea-shelf article:has(a):hover .shelf-art { transform:none; }
+    #mea-scene *,#mea-shelf *,#mea-shelf,.nei_top:has(#mea-scene) { animation:none!important; transition:none!important; }
+}

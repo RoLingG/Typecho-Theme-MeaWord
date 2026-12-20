@@ -89,7 +89,7 @@ $this->need('common/header.php');
                 <?php endif;?> 
              </div>
              <?php if($this->options->needAjaxScroll):?>
-            <div class="no-more">没有更多了~</div>
+            <?php require __DIR__ . '/common/list-end.php'; ?>
             <div id="spinner1" class="spinner">
                 <div class="spinner-grow" role="status">
                     <span class="visually-hidden"></span>

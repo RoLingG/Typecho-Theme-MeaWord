@@ -1,4 +1,8 @@
 <?php if (!defined('__TYPECHO_ROOT_DIR__')) exit; 
+if (($_SERVER['HTTP_X_MEA_COMMENTS'] ?? '') === '1') {
+    $this->need('common/comments.php');
+    return;
+}
 $this->need('common/header.php');
 ?>
 <section class="post-loop">

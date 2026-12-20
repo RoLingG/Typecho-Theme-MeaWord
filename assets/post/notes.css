@@ -1,0 +1,15 @@
+:is(.mea-article,#wmd-preview) [data-note=note]{--mark:#3975a4}
+:is(.mea-article,#wmd-preview) [data-note=tip]{--mark:#367c50}
+:is(.mea-article,#wmd-preview) [data-note=important]{--mark:#8054ab}
+:is(.mea-article,#wmd-preview) [data-note=warning]{--mark:#9b6114}
+:is(.mea-article,#wmd-preview) [data-note=caution]{--mark:#ac4349}
+html :is(.mea-article,#wmd-preview) blockquote[data-note]{
+ border:0;border-left:3px solid var(--mark);padding:14px 20px;background:color-mix(in srgb,var(--mark) 7%,transparent);
+ border-radius:0 6px 6px 0;margin:14px 0;font-size:.94em
+}
+:is(.mea-article,#wmd-preview) [data-note]>strong:first-child {display:block;font-size:15px;margin-bottom:6px;color:var(--mark)}
+.dark :is(.mea-article,#wmd-preview) [data-note]>strong:first-child{color:color-mix(in srgb,var(--mark) 45%,white)}
+
+#wmd-preview blockquote[data-note] {box-shadow:none;color:inherit}
+#wmd-preview blockquote[data-note] p {margin:.4em 0}
+

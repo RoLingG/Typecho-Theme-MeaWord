@@ -1,0 +1,107 @@
+.home-entry {--print:#476b5b}
+.dark .home-entry {--print:#bbd9c4}
+.dark .home-entry > p {color:#bdbdbd}
+.dark .home-entry .post_beici {color:#aaa}
+.home-entry .post_loop_info span:last-child {white-space:nowrap;padding-right:0}
+/* 以首字的行框为基准，标题和摘要换行不影响印章。 */
+.home-entry .post-background {position:absolute;inset:-100px 0 auto;pointer-events:none;user-select:none}
+.home-entry .post-background .post_beici {position:relative;top:0;width:max-content;scale:.82}
+.home-entry .label-art {position:absolute;right:4%;top:50%;transform:translateY(-50%);width:clamp(146px,24%,200px);container-type:inline-size;color:var(--print);transition:transform .4s}
+.home-entry:is(:hover,:focus-within) .label-art {transform:translateY(calc(-50% - 4px))}
+.home-entry .face {display:grid;place-items:center;position:relative;aspect-ratio:180/132;isolation:isolate;transform:rotate(-9deg);opacity:.16;transition:transform .4s,opacity .35s}
+.home-entry .face svg {position:absolute;inset:0;display:block;z-index:-1}
+.home-entry .word {display:block;text-align:center;font:600 16px/1.18 Georgia,'Songti SC',SimSun,serif;width:65%;overflow-wrap:anywhere;text-wrap:balance;overflow:hidden;max-height:25cqw;letter-spacing:.055em}
+
+.home-entry .post_beici {transition:color .4s,translate .4s,opacity .4s;pointer-events:none;user-select:none}
+.home-entry:is(:hover,:focus-within) .post_beici {translate:-7px -4px;color:var(--bs-main);opacity:.34}
+.home-entry h2 a:after {content:'↗';position:absolute;margin-left:0;font-size:.72em;line-height:1.94;color:var(--print);opacity:0;transform:translateY(4px);transition:.3s;pointer-events:none}
+.home-entry:is(:hover,:focus-within) h2 a:after {opacity:1;transform:translateX(12px)}
+.home-entry:is(:hover,:focus-within) .face {opacity:.24;transform:rotate(-5deg) scale(1.04)}
+@media(max-width:768px){
+ .home-entry .label-art {right:-8px;width:min(46%,145px)}
+ .home-entry:is(:hover,:focus-within) .label-art {transform:translateY(calc(-50% - 3px))}
+ .home-entry h2 a:after {display:none}
+ .home-entry:is(:hover,:focus-within) .post_beici {translate:0 -3px;opacity:.2}
+
+}
+@media(prefers-reduced-motion:reduce){
+ .home-entry .face,.home-entry .label-art,.home-entry .post_beici,.home-entry h2 a:after {transition:none}
+ .home-entry:is(:hover,:focus-within) .post_beici {translate:none}
+ .home-entry:is(:hover,:focus-within) .label-art {transform:translateY(-50%)}
+}
+
+
+/* 两层标题共用进度，指针反向时从当前位置接续。 */
+@property --mea-title-progress {
+ syntax:"<number>";
+ inherits:true;
+ initial-value:0;
+}
+.home-entry h2 {
+ word-break:normal;overflow-wrap:anywhere;--mea-title-progress:0;--title-offset:24px;
+ transition:--mea-title-progress .46s cubic-bezier(.4,0,.25,1);
+}
+.home-entry h2.below {--title-offset:-24px}
+.home-entry h2.truncated {z-index:1}
+.home-entry h2.expanded {--mea-title-progress:1;z-index:2;transition-duration:.54s}
+.home-entry .title-short {display:inline-block;vertical-align:top;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.home-entry .truncated .title-short {
+ opacity:clamp(0,1 - 1.8 * var(--mea-title-progress),1);
+ transform:translateY(calc(-.45 * var(--title-offset) * var(--mea-title-progress)));
+}
+.home-entry .title-full {
+ position:absolute;inset:auto 0 0;visibility:hidden;pointer-events:none;
+ text-wrap:balance;opacity:clamp(0,1.3 * var(--mea-title-progress) - .3,1);
+ transform:translateY(calc(var(--title-offset) * (1 - var(--mea-title-progress))));
+ transition:visibility 0s .46s;
+}
+.home-entry .expanded .title-full {visibility:visible;pointer-events:auto;transition-delay:0s}
+/* Keep the opening lines in place. Only the extra lines use the gap below this entry. */
+.home-entry h2 a.entering {color:var(--print)}
+.home-entry .below.truncated .title-full {
+ inset:0 0 auto;text-wrap:wrap;
+ opacity:1;transform:none;clip-path:inset(0 0 calc(var(--extra,0px) * (1 - var(--mea-title-progress))) 0);
+}
+.home-entry .below.truncated .title-short {
+ transform:none;opacity:1;transition:visibility 0s .46s;
+}
+.home-entry .below.expanded .title-short {visibility:hidden;transition-delay:0s}
+.home-entry .below .title-full span:after {display:none}
+.home-entry:has(.below) > :is(p,.post_loop_info) {
+ transition:translate .46s cubic-bezier(.4,0,.25,1);
+}
+.home-entry:has(.below.expanded) > :is(p,.post_loop_info) {
+ translate:0 var(--extra);transition-duration:.54s
+}
+.home-entry .below .title-toggle {
+ translate:0 calc(var(--extra,0px) * var(--mea-title-progress))
+}
+@media(prefers-reduced-motion:reduce){
+ .home-entry .below.truncated .title-short,.home-entry:has(.below) > :is(p,.post_loop_info){transition:none}
+}
+.home-entry .truncated a:after {display:none}
+.home-entry .title-full span:after {content:'↗';display:inline-block;width:0;white-space:nowrap;transform:translateX(10px);color:var(--print);font-size:.72em;line-height:1}
+.home-entry .title-toggle {display:none}
+.home-entry h2 :focus-visible {outline:2px solid var(--bs-main);outline-offset:3px}
+@media(max-width:768px){
+ .home-entry .title-short {display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal}
+ .home-entry h2 a {display:block}
+ .home-entry .title-full span:after {display:none}
+}
+@media(max-width:768px),(any-pointer:coarse){
+ .home-entry .truncated {padding-right:32px}
+ .home-entry .truncated .title-full {right:32px}
+ .home-entry .truncated .title-toggle {
+  display:grid;place-items:center;position:absolute;right:-8px;bottom:.7em;
+  transform:translateY(50%);width:40px;height:40px;padding:0;border:0;
+  background:none;color:var(--print);font-size:inherit;cursor:pointer;
+ }
+ .home-entry .title-toggle::before {
+  content:'';width:12px;height:8px;background:currentColor;
+  clip-path:polygon(0 85%,50% 0,100% 85%,86% 100%,50% 38%,14% 100%);
+  transform:rotate(calc(180deg * var(--mea-title-progress)));
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .home-entry h2,.home-entry h2.expanded,.home-entry .title-full {transition:none}
+}

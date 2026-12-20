@@ -1,0 +1,42 @@
+html {scrollbar-gutter:stable}
+html.mea-restoring {overflow-anchor:none}
+.post-next-prev a:focus-visible {outline:2px solid var(--bs-main);outline-offset:4px}
+@media(prefers-reduced-motion:no-preference){
+ .post-next-prev a {transition:color .18s,translate .24s ease}
+ .post-prev {--nudge:-5px}
+ .post-next {--nudge:5px}
+ .post-next-prev a:is(:hover,:focus-visible) {translate:var(--nudge) 0}
+ .post-next-prev a:active {color:#49835b;translate:0 0}
+ html[data-mea-step=next] {--enter:min(5vw,56px);--leave:max(-3vw,-32px)}
+ html[data-mea-step=prev] {--enter:max(-5vw,-56px);--leave:min(3vw,32px)}
+ html[data-mea-step]::view-transition-group(step-link),
+ html[data-mea-step]::view-transition-group(step-heading) {z-index:1;animation-duration:0s}
+ html[data-mea-step]::view-transition-old(step-link),
+ html[data-mea-step]::view-transition-old(step-heading) {animation:step-away .21s ease-in both}
+ html[data-mea-step]::view-transition-new(step-link),
+ html[data-mea-step]::view-transition-new(step-heading) {animation:step-arrive .38s .06s cubic-bezier(.22,.72,.24,1) both}
+ @keyframes step-away {to{transform:translateX(var(--leave));opacity:0}}
+ @keyframes step-arrive {from{transform:translateX(var(--enter));opacity:0}to{transform:none;opacity:1}}
+  .home-entry h2 a:active{color:var(--print)}
+ html.mea-turning::view-transition-group(root){animation-duration:320ms}
+ html.mea-turning::view-transition-old(root){animation:turn-out .32s ease-in-out both}
+ html.mea-turning::view-transition-new(root){animation:turn-in .32s ease-in-out both}
+ html.mea-turning::view-transition-old(root),html.mea-turning::view-transition-new(root),
+ html.mea-turning::view-transition-old(turn-title),html.mea-turning::view-transition-new(turn-title){mix-blend-mode:plus-lighter}
+ html.mea-turning::view-transition-group(turn-title),html.mea-turning::view-transition-group(turn-letter){
+   /* Let the paper start dissolving while the shared text holds its exact origin. */
+   animation-delay:60ms;animation-duration:420ms;animation-fill-mode:both;
+   animation-timing-function:cubic-bezier(.36,.04,.24,1)
+ }
+ html.mea-turning::view-transition-group(turn-title){z-index:2}
+ html.mea-turning::view-transition-group(turn-letter){z-index:1}
+ html.mea-turning::view-transition-old(turn-title),html.mea-turning::view-transition-new(turn-title){
+   height:auto;object-position:left top
+ }
+ html.mea-turning::view-transition-old(turn-title){animation:turn-out 154ms 184ms ease-in-out both}
+ html.mea-turning::view-transition-new(turn-title){animation:turn-in 154ms 184ms ease-in-out both}
+ html.mea-turning::view-transition-old(turn-letter),html.mea-turning::view-transition-new(turn-letter){height:auto;animation-duration:480ms}
+ @keyframes turn-in{from{opacity:0}to{opacity:1}}
+ @keyframes turn-out{to{opacity:0}}
+}
+

@@ -1,10 +1,39 @@
 <?php
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
+
+function themeInit($archive)
+{
+    if (($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && isset($_GET['mea_search'])
+        && !defined('__TYPECHO_ADMIN__')) {
+        require __DIR__ . '/assets/nav/search.php';
+        exit;
+    }
+}
+// 只在后台编辑器显式请求时查询作品，公开页面直接读已保存的数据。
+if (isset($_POST['mea_collection_lookup']) && !defined('__TYPECHO_ADMIN__')) {
+    require __DIR__ . '/assets/collection/lookup.php';
+}
 Typecho_Plugin::factory('admin/footer.php')->end = array('Meayair', 'editOptionsTheme');
+Typecho_Plugin::factory('admin/write-page.php')->bottom = array('Meayair', 'collectionDraft');
 Typecho_Plugin::factory('Widget_Abstract_Contents')->excerptEx = array('Meayair', 'blockquoteExtra');
 Typecho_Plugin::factory('Widget_Abstract_Contents')->contentEx = array('Meayair', 'blockquoteExtra');
 class Meayair
 {
+    public static function collectionDraft($page)
+    {
+        // Typecho 编辑已发布页面时，原生字段列表仍指向已发布的 cid。
+        $draft = $page->draft;
+        if (!$draft || $draft['cid'] == $page->cid) return;
+        $db = Typecho_Db::get();
+        $rows = $db->fetchAll($db->select('name', 'str_value')->from('table.fields')
+            ->where('cid = ?', $draft['cid'])
+            ->where('name IN ?', ['mea_anime','mea_movie','mea_comic','mea_game']));
+        if ($rows) {
+            echo '<script type="application/json" id="mea-draft">',
+                json_encode(array_column($rows, 'str_value', 'name'), JSON_HEX_TAG), '</script>';
+        }
+    }
+
     public static function blockquoteExtra($con, $obj, $text)
     {
         $text = empty($text) ? $con : $text;
@@ -23,6 +52,18 @@ class Meayair
         }else if($fileNameCut[0] == 'write-post' || $fileNameCut[0] == 'write-page'){
             $css = '<style>#custom-field input,textarea{width:100%;}.wmd-button-row{height:auto;}</style>';echo $css;
             echo "<script src='" . Helper::options()->themeUrl . '/assets/admin/js/write-post.js' . "'></script>";
+            if ($fileNameCut[0] === 'write-post') {
+                $base = htmlspecialchars(Helper::options()->themeUrl . '/assets/post/', ENT_QUOTES);
+                echo '<link rel="stylesheet" href="' . $base . 'notes.css">',
+                     '<script defer src="' . $base . 'notes.js"></script>';
+            }
+            if ($fileNameCut[0] === 'write-page') {
+                $options = Helper::options();
+                $token = Typecho_Widget::widget('Widget_Security')->getToken('mea-collection');
+                echo '<script src="' . htmlspecialchars($options->themeUrl . '/assets/collection/editor.js', ENT_QUOTES)
+                    . '" data-endpoint="' . htmlspecialchars($options->index, ENT_QUOTES)
+                    . '" data-token="' . $token . '"></script>';
+            }
         }
     }
 }
@@ -200,11 +241,7 @@ function getNextPrev($mode, $archive, $fields_name = ''){
             ->where('table.fields.cid = ?', $content['cid'])
             ->where('table.fields.name = ?', $fields_name)
             ->limit(1);
-        }
-
-        $content = $db->fetchRow($query);
-        if ($content) {
-            $fields = $content['str_value'];
+            $fields = $db->fetchRow($query)['str_value'] ?? null;
         }
 
         $result = array('fields' => $fields, 'title' => $title, 'permalink' => $permalink);

@@ -1,11 +1,22 @@
-<footer class="footer">
+<footer class="footer footer-centered">
     <div class="container">
-        <h3><?php $this->options->description() ?></h3>
-        <p>©️ <?php echo $this->options->startYear?$this->options->startYear.' - ':''; ?> <?php echo  date("Y")?> <?php $this->options->title(); ?>. Designed by <a href="https://www.bawge.com/" target="_blank">Meayair</a>
-        </p>
-        <?php if($this->options->beianNum):?>
-        <p><a class="beian" href="https://beian.miit.gov.cn/" rel="external nofollow" target="_blank" title="备案号"><i class="bi bi-shield-check me-1"></i><?php $this->options->beianNum()?></a></p>
-        <?php endif?>
+        <?php
+        $year = date('Y');
+        $start = trim((string) $this->options->startYear);
+        $years = preg_match('/^[0-9]{4}$/', $start) && $start < $year ? $start . '–' . $year : $year;
+        ?>
+        <div class="footer-credit">
+            <?php if (trim((string) $this->options->description) !== ''): ?>
+                <p class="footer-description"><?php $this->options->description(); ?></p>
+            <?php endif; ?>
+            <p class="footer-rights">
+                <span>© <?= $years ?> <a href="<?php $this->options->siteUrl(); ?>"><?php $this->options->title(); ?></a></span>
+                <span>Designed by <a href="https://www.bawge.com/" target="_blank" rel="noopener noreferrer">Meayair</a></span>
+            </p>
+            <?php if ($this->options->beianNum): ?>
+                <p class="footer-record"><a class="beian" href="https://beian.miit.gov.cn/" rel="external nofollow noopener" target="_blank" title="备案号"><i class="bi bi-shield-check me-1" aria-hidden="true"></i><?php $this->options->beianNum(); ?></a></p>
+            <?php endif; ?>
+        </div>
         <?php echo $this->options->footerExtra?:''; ?>
     </div>
 </footer>
@@ -16,7 +27,7 @@
             <button type="button" data-bs-dismiss="offcanvas" aria-label="Close"><i class="bi bi-x"></i></button>
         </div>
         <div class="sidebar_box" style="height: calc(100vh - 127px);">
-            <aside id="nav_menu-2" class="widget widget_nav_menu">
+            <aside id="nav-categories" class="widget widget_nav_menu">
                 <h3 class="widget-title">分类</h3>
                 <div class="menu-category-container">
                     <ul class="menu">
@@ -30,7 +41,7 @@
                     </ul>
                 </div>
             </aside>
-            <aside id="nav_menu-2" class="widget widget_nav_menu">
+            <aside id="nav-pages" class="widget widget_nav_menu">
                 <h3 class="widget-title">页面</h3>
                 <div class="menu-page-container">
                     <ul class="menu">
@@ -44,49 +55,12 @@
         </div>
     </div>
 </div>
-<button class="scrollToTopBtn" title="返回顶部"><i class="bi bi-chevron-up"></i></button>
-<script>
-  const isDark= localStorage.getItem("isDarkMode");
-  if(isDark==="1"){
-    document.documentElement.classList.add('dark');
-  }else{
-    document.documentElement.classList.remove('dark');
-  }
-</script>
+<button class="scrollToTopBtn" type="button" aria-label="返回顶部" title="返回顶部" inert><i class="bi bi-chevron-up"></i></button>
 <script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/bootstrap.min.js'); ?>" id="bootstrap-js"></script>
+<script src="<?php $this->options->themeUrl('assets/js/main.js?ver=2.0.1.4'); ?>" id="main-js"></script>
+<?php if(empty($mea404) && $this->options->needAjaxScroll && ($this->is('index')||$this->is('archive')||$this->is('category')||$this->is('tag')||$this->is('search'))):?>
 <script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/ajax-scroll.js'); ?>" id="ajax-scroll-js"></script>
-<script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/main.js?ver=2.0.1.2'); ?>" id="main-js"></script>
-<?php if($this->is('post')):?>
-<script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/tocbot.min.js'); ?>"></script>
 <script>
-// 为文章内标题生成唯一id（tocbot依赖标题id来生成锚点链接）
-(function() {
-    var headings = document.querySelectorAll('.js-toc-content h1, .js-toc-content h2, .js-toc-content h3, .js-toc-content h4');
-    headings.forEach(function(h, i) {
-        if (!h.id) {
-            h.id = 'toc-heading-' + i;
-        }
-    });
-})();
-
-// 初始化文章目录导航
-tocbot.init({
-    tocSelector: '.js-toc',
-    contentSelector: '.js-toc-content',
-    headingSelector: 'h1, h2, h3, h4',
-    scrollSmooth: true,
-    scrollSmoothDuration: 420,
-    scrollSmoothOffset: -200,
-    activeLinkClass: 'is-active-link',
-    activeListItemClass: 'is-active-li',
-    collapseDepth: 4,
-    throttleTimeout: 50,
-    headingsOffset: 200
-});
-</script>
-<?php endif;?>
-<script>
-<?php if($this->options->needAjaxScroll && ($this->is('index')||$this->is('archive')||$this->is('category')||$this->is('tag')||$this->is('search'))):?>
 // ajax-scroll
 let ias = new InfiniteAjaxScroll('.post_loop', {
 item: '.post_list',
@@ -103,7 +77,7 @@ ias.on('page', (event) => {
   let state = history.state;
   history.replaceState(state, event.title, event.url);
 });
-<?php endif;?>
 </script>
+<?php endif;?>
 </body>
 </html>

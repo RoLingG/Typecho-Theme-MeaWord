@@ -1,0 +1,244 @@
+/* 独立 404 页面。公共页头、背景纹理和页脚由主题提供。 */
+body.mea-404 {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+.mea-404 .footer h3:empty { display: none; }
+.dark .mea-404 .footer h3 { color: inherit; }
+.mea-404 .footer p { word-break: keep-all; text-wrap: balance; }
+.missing-page.post-loop {
+  --green: var(--bs-main);
+  flex: 1 0 auto;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 22px 5% 44px;
+  z-index: 1;
+  color: #203e34;
+  line-height: 1.6;
+}
+.dark .missing-page { color: #eff6ea; }
+.missing-page .error-sheet { width: min(810px, 100%); text-align: center; }
+.missing-page .digits {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.missing-page .actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 32px;
+}
+.missing-page .actions a { color: inherit; transition: transform .25s; }
+.missing-page .actions a:hover { transform: translateY(-2px); }
+.missing-page .actions .primary {
+  color: #193d29;
+  background: var(--green);
+  padding: 11px 25px;
+  border-radius: 3px;
+  font-weight: 600;
+}
+.missing-page .secondary { padding: 4px 0; border-bottom: 1px solid currentColor; }
+.mea-404 :is(a, button):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 620px) {
+  .missing-page .actions { gap: 20px; }
+  .missing-page .actions .primary { padding: 10px 16px; }
+}
+@media (width: 992px) {
+  .mea-404 .header-menu { display: block; }
+}
+
+/* 数字使用闭合矢量轮廓。 */
+.error-sheet.type .digits {
+  display: block;
+  margin: auto;
+  width: min(100%, clamp(410px, 61svh, 560px));
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.digits svg { display: block; width: 100%; overflow: visible; }
+.digit {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform .56s cubic-bezier(.26,.85,.28,1.26);
+}
+.digit.zero { fill: var(--green); }
+.scattered .digit:first-of-type { transform: translate(-32%, 6%) rotate(-17deg); }
+.scattered .zero { transform: translateY(-9%) rotate(22deg); }
+.scattered .digit:last-of-type { transform: translate(32%, 9%) rotate(14deg); }
+@media (hover: hover) {
+  .digits:not(.scattered):hover .digit { transform: translateY(-3%); }
+}
+.error-sheet.type h1 {
+  font-family: inherit;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 12px 0 0;
+  letter-spacing: .06em;
+}
+.error-sheet.type .actions { margin-top: 30px; }
+
+/* 书堆和营火固定在画面中央，远山延伸到横幅两端。 */
+.reading-camp {
+  --far: #92c39f;
+  --near: #80b397;
+  --grass: #8abc94;
+  --pine: #669d80;
+  --tuft: #619979;
+  --shade: #244a372b;
+  --ink: #223e35;
+  --paper: url(#warm-paper);
+  --fold: #c5dcbb;
+  --pages: #fff2cd;
+  --binding: #599b80;
+  --brick: #d88258;
+  --rock: #a2a792;
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.reading-camp:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.reading-camp svg {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 150px;
+  pointer-events: none;
+}
+.camp-hills { width: max(100%, 1080px); }
+.camp-picture { width: 1080px; }
+.reading-camp .camp-west, .reading-camp .camp-east { width: 160px; }
+.reading-camp .camp-west { left: 18%; }
+.reading-camp .camp-east { left: 82%; }
+@media (max-width: 740px) {
+  .reading-camp .camp-west, .reading-camp .camp-east { display: none; }
+}
+.camp-picture .turning-page { transform-origin: -23px 92px; }
+.camp-picture .wisp { opacity: .38; }
+.camp-picture .wisp + .wisp { opacity: 0; }
+.reading-camp .nightfall, .dark .reading-camp .daylight {
+  opacity: 0;
+  visibility: hidden;
+}
+.dark .reading-camp .nightfall { opacity: 1; visibility: visible; }
+html:not(.dark) .reading-camp #warm-paper stop { stop-color: #fffef3; }
+.reading-camp .camp-moon, .dark .reading-camp .camp-sun { transform: translateY(22px); }
+.dark .reading-camp .camp-moon { transform: none; }
+.dark .reading-camp {
+  /* 天空直接透出主题的 .dark .nei_top，山和草地只叠加明暗。 */
+  --far: #ffffff0e;
+  --near: #00000030;
+  --grass: #00000027;
+  --pine: #202020;
+  --tuft: #ffffff30;
+  --shade: #00000066;
+  --ink: #192828;
+  --fold: #ffcf85;
+  --pages: #e5c99e;
+  --binding: #739878;
+  --brick: #de8050;
+  --rock: #ac7f61;
+}
+.dark .reading-camp:focus-visible { outline-color: #ffdfa4; }
+
+/* 过渡只跟随主题的 html.dark，不覆盖 .nei_top 的底色。 */
+@media (prefers-reduced-motion: no-preference) {
+  .headbox, .nei_top, .post-loop, .footer {
+    transition: background-color .65s ease, color .45s ease;
+  }
+  .reading-camp :is(.daylight, .nightfall) {
+    transition: opacity .6s ease, visibility .6s;
+  }
+  .reading-camp :is(.camp-sun, .camp-moon) {
+    transition: transform .7s cubic-bezier(.22,.7,.25,1);
+  }
+  /* 只让直接设置颜色的图形过渡，子路径沿用父组的实时颜色。 */
+  .reading-camp :where([fill], [stroke], [color], stop) {
+    transition: fill .65s ease, stroke .65s ease, color .65s ease, stop-color .65s ease;
+  }
+
+  .camp-picture .reader { transform-origin: -48px 89px; animation: reading 5s ease-in-out infinite; }
+  .camp-picture .reader-eyes { transform-origin: -44px 54px; animation: reader-blink 5.7s infinite; }
+  .camp-picture .turning-page { animation: page-turn 9s ease-in-out infinite; }
+  .camp-picture .mist { animation: drift 25s ease-in-out infinite alternate; }
+  .camp-picture .wisp { animation: camp-smoke 4.8s ease-out infinite; }
+  .camp-picture .wisp + .wisp { animation-delay: -2.4s; }
+  .camp-picture .twinkle { animation: twinkle 3.2s ease-in-out infinite alternate; }
+  .camp-picture .butterfly { animation: camp-hover 5s ease-in-out infinite; }
+  .camp-picture .wings { animation: wingbeat .38s ease-in-out infinite alternate; }
+  .camp-picture .sleeping-cat { transform-origin: 122px 125px; animation: cat-nap 3.6s ease-in-out infinite; }
+  .reading-camp .firefly { animation: firefly 5s ease-in-out infinite alternate; }
+  .reading-camp .firefly:nth-child(even) { animation-delay: -3.2s; animation-duration: 4.4s; }
+  .camp-east .kite { transform-origin: 88px 37px; animation: kite-drift 7s ease-in-out infinite alternate; }
+  .camp-east .meteor { animation: shooting-star 14s linear infinite; }
+  .camp-picture .fire-halo { animation: fire-glow 1.8s ease-in-out infinite alternate; }
+  .camp-picture .camp-flame { transform-origin: 58px 116px; animation: flicker 1.35s ease-in-out infinite; }
+  .camp-picture .camp-flame + .camp-flame { animation-duration: .97s; animation-direction: reverse; }
+  .camp-picture .ember { animation: ember 2.7s ease-out infinite; }
+  .camp-picture .ember:nth-child(2) { animation-delay: -1.8s; }
+  .camp-picture .ember:nth-child(3) { animation-delay: -.9s; }
+}
+@keyframes reading { 50% { transform: rotate(2deg) translateY(1px); } }
+@keyframes reader-blink { 0%, 53%, 57%, 100% { transform: none; } 55% { transform: scaleY(.08); } }
+@keyframes page-turn {
+  0% { transform: scale(1, 1); }
+  3% { transform: scale(.65, 1.3); }
+  5% { transform: scale(.02, 1.55); }
+  8% { transform: scale(-.8, 1.25); }
+  10%, 100% { transform: scale(-1, .9); }
+}
+@keyframes drift { to { transform: translateX(-36px); } }
+@keyframes camp-smoke {
+  0% { opacity: 0; transform: translateY(6px); }
+  35% { opacity: .43; }
+  100% { opacity: 0; transform: translate(18px, -28px); }
+}
+@keyframes twinkle { to { opacity: .35; } }
+@keyframes camp-hover {
+  35% { transform: translate(-10px, -7px); }
+  72% { transform: translate(4px, -10px); }
+}
+@keyframes wingbeat { to { transform: scaleX(.4); } }
+@keyframes cat-nap { 50% { transform: scaleY(1.055); } }
+@keyframes firefly {
+  0% { opacity: .2; }
+  48% { opacity: 1; transform: translate(6px, -7px); }
+  100% { opacity: .44; transform: translate(-3px, -11px); }
+}
+@keyframes kite-drift { to { transform: translate(10px, -5px) rotate(9deg); } }
+@keyframes shooting-star {
+  0%, 75% { opacity: 0; transform: translate(0, 0); }
+  76% { opacity: .9; }
+  80%, 100% { opacity: 0; transform: translate(-104px, 48px); }
+}
+@keyframes fire-glow { to { opacity: .73; } }
+@keyframes flicker {
+  25% { transform: skewX(-6deg) scale(.96, .84); }
+  55% { transform: skewX(4deg) scale(1.07, 1.04); }
+  78% { transform: skewX(-2deg) scale(1, .92); }
+}
+@keyframes ember {
+  from { opacity: 0; }
+  22% { opacity: .96; transform: translate(-3px, -8px); }
+  to { opacity: 0; transform: translate(10px, -40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .camp-picture .turned { transform: scale(-.92, 1.18); }
+  .reading-camp *, .error-sheet * { transition: none !important; }
+}

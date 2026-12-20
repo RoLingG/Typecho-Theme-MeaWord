@@ -1,0 +1,209 @@
+<button type="button" class="reading-camp" aria-label="让纸人翻一页书">
+    <svg class="camp-hills" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="var(--far)" d="M0 64Q96 54 227 88C363 124 381 56 496 79S701 127 879 85S1032 83 1148 91S1320 44 1440 53V150H0Z"/>
+        <path fill="var(--near)" d="M0 100Q104 66 243 101C364 130 416 84 541 104S726 133 891 103S1024 112 1162 106S1302 67 1440 89V150H0Z"/>
+        <path fill="var(--grass)" d="M0 114C189 102 260 139 457 122S720 132 922 121S1288 102 1440 120V150H0Z"/>
+    </svg>
+    <svg class="camp-picture" viewBox="-540 0 1080 150" fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <defs>
+            <g id="camp-pine" fill="currentColor">
+                <path d="M0-47 9-28 5-29 13-15 8-16 16-4H-16L-8-16-13-15-5-29-9-28Z"/>
+                <path d="M-1-6H1V1H-1Z"/>
+            </g>
+            <path id="camp-star" d="M0-4Q0 0 3 0Q0 0 0 4Q0 0-3 0Q0 0 0-4" fill="currentColor"/>
+            <g id="camp-flower">
+                <path d="M0 0V10M0 7l-4-3M0 8l4-3" stroke="#4d8967" stroke-width="1.5"/>
+                <path d="M0-3v6M-3 0h6" stroke="#fffbea" stroke-width="4"/>
+                <circle r="2.2" fill="#efba52"/>
+            </g>
+            <g id="camp-firefly" fill="#ffe58c">
+                <circle r="5.5" opacity=".12"/><circle r="1.7"/>
+            </g>
+            <radialGradient id="firelight">
+                <stop stop-color="#ffb553" stop-opacity=".68"/>
+                <stop offset=".46" stop-color="#ff8f39" stop-opacity=".25"/>
+                <stop offset="1" stop-color="#ff8930" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="warm-paper" x1="0" y1="0" x2="1" y2=".26">
+                <stop stop-color="#d5d7c0"/>
+                <stop offset=".75" stop-color="#ffe9ae"/>
+                <stop offset="1" stop-color="#ffc267"/>
+            </linearGradient>
+        </defs>
+        <g class="daylight">
+            <circle class="camp-sun" cx="114" cy="37" r="15" fill="#fff2b8"/>
+            <g class="mist" fill="#f2fae9" opacity=".78">
+                <path d="M-204 47q2-6 13-6 5-14 22-10 10-19 30-7 6 3 8 13 14-2 17 10Z"/>
+                <path d="M208 60q2-7 12-6 8-21 28-13 9 3 11 12 9-3 15 7Z"/>
+                <path d="M-408 67q2-7 12-6 7-15 20-6 4 3 4 6 11 0 12 6Z"/>
+            </g>
+            <path d="M-321 48q5 0 7 4 2-4 7-4m5-8q4 0 6 3 2-3 6-3M344 52q4 0 6 4 2-4 6-4"
+                  stroke="#497a64" stroke-width="1.6" opacity=".8"/>
+        </g>
+        <g class="nightfall" color="#ffedbd">
+            <path class="camp-moon" fill="currentColor" d="M120 21A16 16 0 1 0 130 43A15 15 0 0 1 120 21Z"/>
+            <g class="twinkle">
+                <use href="#camp-star" x="-331" y="42"/><use href="#camp-star" x="-122" y="51"/>
+                <use href="#camp-star" x="32" y="25"/><use href="#camp-star" x="212" y="51"/>
+                <use href="#camp-star" x="409" y="30"/>
+            </g>
+            <path stroke="#e6efdb" stroke-width="2.3" d="M-502 43h0m77-15h0m34 36h0m105-40h0m40 36h0m59-18h0m48-17h0m41 34h0m78-40h0m87 25h0m87 14h0m15-28h0m97 6h0m45 18h0m60-13h0m91 19h0m43-38h0"/>
+        </g>
+        <g color="var(--pine)">
+            <use href="#camp-pine" transform="translate(-358 118) scale(.83)"/>
+            <use href="#camp-pine" transform="translate(-334 118) scale(1.25)"/>
+            <use href="#camp-pine" transform="translate(-307 119) scale(.68)"/>
+            <use href="#camp-pine" transform="translate(-155 121) scale(.43)"/>
+            <use href="#camp-pine" transform="translate(196 119) scale(.74)"/>
+            <use href="#camp-pine" transform="translate(214 119) scale(.48)"/>
+            <use href="#camp-pine" transform="translate(380 116) scale(1.06)"/>
+            <use href="#camp-pine" transform="translate(405 116) scale(.68)"/>
+        </g>
+        <path stroke="var(--tuft)" stroke-width="1.6" d="M-237 128h16m-10-4-3-5m7 5 2-4M-125 122l-4-8m8 8 2-5m-15 10h14m16 5h17m-6 5h7M-6 124H17m-6-4 2-5m-6 4-3-3m7 18h10m67-5h14m9-9 3-5m0 6 5-3m26 13h22m85-6h10m-6-4 2-4m72 14h17"/>
+        <g class="daylight">
+            <use href="#camp-flower" transform="translate(-138 114) scale(.74)"/>
+            <use href="#camp-flower" x="-127" y="111"/>
+            <use href="#camp-flower" transform="translate(-113 116) scale(.65)"/>
+            <use href="#camp-flower" transform="translate(168 119) scale(.82)"/>
+            <use href="#camp-flower" transform="translate(179 122) scale(.6)"/>
+            <g transform="translate(103 74)">
+                <g class="butterfly">
+                    <path class="wings" fill="#ffcf6b" stroke="#895738" stroke-width="1.2"
+                          d="M0 0C-8-13-13-4-7 0Q-8 7 0 2Q8 7 7 0C13-4 8-13 0 0Z"/>
+                    <path d="M0-1v4" stroke="#573f36" stroke-width="2"/>
+                </g>
+            </g>
+        </g>
+        <g class="nightfall">
+            <use class="firefly" href="#camp-firefly" x="-134" y="90"/>
+            <use class="firefly" href="#camp-firefly" x="-105" y="112"/>
+            <use class="firefly" href="#camp-firefly" x="149" y="89"/>
+            <use class="firefly" href="#camp-firefly" x="188" y="70"/>
+            <use class="firefly" href="#camp-firefly" x="-266" y="104"/>
+            <use class="firefly" href="#camp-firefly" x="290" y="102"/>
+        </g>
+        <ellipse cx="-45" cy="125" rx="58" ry="5" fill="var(--shade)"/>
+        <ellipse cx="60" cy="125" rx="37" ry="4" fill="var(--shade)"/>
+        <g class="nightfall">
+            <ellipse class="fire-halo" cx="57" cy="94" rx="139" ry="104" fill="url(#firelight)"/>
+            <ellipse cx="54" cy="124" rx="105" ry="19" fill="url(#firelight)"/>
+        </g>
+        <!-- 书脊、折角、垂下的书签 -->
+        <g stroke="var(--ink)" stroke-width="2.2">
+            <path fill="var(--pages)" d="M-79 113H-8Q-11 119-8 125H-79a6 6 0 0 1 0-12Z"/>
+            <path d="M-8 113H-79a6 6 0 0 0 0 12H-8" stroke-width="3.7"/>
+            <path fill="var(--brick)" d="M-75 102H-15a5.5 5.5 0 0 1 0 11H-75Z"/>
+            <path d="M-66 105v5m5-5v5m8-3h15" stroke="#ffdfae" stroke-width="1.6"/>
+            <path fill="var(--pages)" d="M-76 90H-14Q-17 96-14 102H-76a6 6 0 0 1 0-12Z"/>
+            <path d="M-14 90H-76a6 6 0 0 0 0 12H-14" stroke-width="3.2"/>
+            <path d="M-75 96h19m-18 23h42" stroke-width="1" opacity=".45"/>
+            <path fill="var(--brick)" stroke-width="1.4" d="M-72 96h8v13l-4-3-4 3Z"/>
+        </g>
+        <!-- 坐在书堆上的小纸页 -->
+        <g stroke="var(--ink)" stroke-width="4">
+            <path d="M-43 89q3 7 9 7t6 15h6M-28 89q3 5 10 5t8 12h5"/>
+        </g>
+        <g class="reader" stroke="var(--ink)" stroke-width="2.4">
+            <g transform="rotate(7 -47 87)">
+                <path fill="var(--brick)" d="M-70 55q-11 9-26 3l5 8-6 4q18 4 30-5Z"/>
+                <path fill="var(--paper)" d="M-66 32H-33L-20 45V85Q-20 90-25 90H-66Q-71 90-71 85V37Q-71 32-66 32Z"/>
+                <path fill="var(--fold)" d="M-33 32V42Q-33 45-30 45H-20"/>
+                <g class="reader-eyes" stroke-width="3.8">
+                    <path d="M-52 52v4m16-4v4"/>
+                </g>
+                <path d="M-47 60q3 3 6 0" stroke-width="1.7"/>
+                <path stroke="#e79068" stroke-width="3.5" d="M-60 60h3m25-1h3"/>
+                <path stroke-width="1.2" opacity=".45" d="M-65 78h6m-6 4h10"/>
+            </g>
+            <path d="M-66 68q-5 17 16 12M-20 63q10 1 16 16" stroke-width="3.5"/>
+            <path fill="var(--pages)" stroke-width="1.5" d="M-49 67Q-31 65-23 73Q-15 65 1 64L-2 83-24 92-46 86Z"/>
+            <path class="turning-page" fill="var(--paper)" stroke-width="1.3" d="M-23 73Q-15 65 1 64L-2 83-23 93Z"/>
+            <path fill="var(--binding)" d="M-53 70Q-36 69-23 76Q-10 68 5 67L1 89Q-12 90-23 97Q-34 92-49 92Z"/>
+            <path d="M-23 76V96" stroke-width="2"/>
+            <path stroke="#ffde97" stroke-width="1.6" d="M-42 77l9 2m-6 3 4 1"/>
+            <path fill="var(--paper)" stroke-width="2" d="M-56 78q5-3 8 2t-6 5q-5-2-2-7ZM4 75q-6 1-5 6t7 1q4-6-2-7Z"/>
+        </g>
+        <!-- 同一处营火，日间只留余烟 -->
+        <g class="daylight" fill="none" stroke="#f2f8e7" stroke-width="2.5">
+            <path class="wisp" d="M56 106c-11-13 14-17 3-31s4-19 5-26"/>
+            <path class="wisp" d="M60 106c11-12-7-19 3-27s11-17 5-25"/>
+        </g>
+        <g stroke="var(--ink)" stroke-width="2">
+            <path fill="#91674a" d="M38 112 76 118 75 125 36 119Z"/>
+            <path fill="#715747" d="M40 122 72 106 76 113 45 126Z"/>
+            <path fill="#ba8962" d="M42 108 76 119 73 126 40 115Z"/>
+            <ellipse fill="#d6ad80" cx="42" cy="112" rx="4" ry="4.5"/>
+            <ellipse fill="#d6ad80" cx="74" cy="122" rx="4" ry="4.5"/>
+            <path stroke="#553f32" stroke-width="4" d="M51 107 65 112m-9 0 10-7"/>
+        </g>
+        <g class="nightfall">
+            <path class="camp-flame" fill="#ff813c" d="M58 116Q34 115 41 88Q45 96 49 94C54 87 48 80 56 67Q56 76 64 82Q73 89 69 97Q75 98 76 90Q83 115 58 116Z"/>
+            <path class="camp-flame" fill="#ffcf58" d="M58 116Q43 115 46 99Q49 103 53 102Q59 98 58 84Q64 91 64 101Q69 102 70 97Q75 114 58 116Z"/>
+            <path fill="#fff1ad" d="M58 117Q48 116 56 103Q58 109 62 105Q68 116 58 117Z"/>
+            <g stroke="#ffda76" stroke-width="2.6">
+                <path class="ember" d="M48 86v-1"/><path class="ember" d="M65 77v-1"/><path class="ember" d="M75 91v-1"/>
+            </g>
+        </g>
+        <path fill="var(--rock)" stroke="var(--ink)" stroke-width="1.7" d="M30 124q0-7 7-7t6 7Zm15 3q2-7 9-7t7 7Zm32-2q0-8 6-8t6 8Z"/>
+        <!-- 同一只橘猫，白天看蝶，夜间睡在火边。 -->
+        <ellipse cx="125" cy="125" rx="26" ry="3.5" fill="var(--shade)"/>
+        <g class="daylight" stroke="#4d4235" stroke-width="1.9" fill="#eaa365">
+            <path d="M129 122Q150 129 150 112Q150 107 146 107Q142 107 143 112Q145 120 131 116Z"/>
+            <path d="M115 104Q109 113 112 120Q105 120 108 124H137Q143 110 129 101Z"/>
+            <path d="M115 108Q110 117 114 123H120L122 110Z" stroke="none" fill="#fff0ce"/>
+            <path d="M118 113v9m14-8q-8-3-8 6-6 0-4 4" fill="none"/>
+            <g transform="rotate(-14 118 99)">
+                <path d="M105 99L106 86 114 92Q119 90 123 92L132 86 131 99Q134 110 118 110Q103 110 105 99Z"/>
+                <path d="M109 102q6-5 12 0 0 6-6 6t-6-6Z" fill="#fff0ce" stroke="none"/>
+                <path d="M110 98v1m10-1v1m-6 3h1" stroke-width="2.6"/>
+                <path d="M116 93v2m5-2v1m7 9-2 1" stroke="#ad5e38"/>
+            </g>
+        </g>
+        <g class="nightfall sleeping-cat" stroke="#4c352d" stroke-width="1.8">
+            <path fill="#c47743" d="M101 120Q109 100 127 100Q145 99 147 115Q147 125 132 125H111Z"/>
+            <path d="m128 101-1 5m7-4-2 5m9-1-3 4" stroke="#8f5031" stroke-width="3"/>
+            <path fill="#f3ad68" d="M102 114 101 103 109 108Q114 106 118 108L126 103 124 117Q122 125 109 124T102 114Z"/>
+            <path d="M105 115q2 3 5 0m5 0q3 3 5 0m-8 4h1" fill="none" stroke-width="1.6"/>
+            <path fill="#e99956" d="M145 113Q141 126 120 120C111 119 113 127 120 127Q147 131 147 115"/>
+            <path d="M120 123h5" stroke="#ffdda4" stroke-width="4"/>
+        </g>
+    </svg>
+    <!-- 两侧随横幅宽度定位，窄屏只显示中央场景。 -->
+    <svg class="camp-west" viewBox="0 0 160 150" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <ellipse cx="60" cy="124" rx="50" ry="4" fill="var(--shade)"/>
+        <g stroke="var(--ink)" stroke-width="1.6">
+            <path d="M67 75Q105 104 140 81M140 78v46"/>
+            <path class="daylight" fill="#e7be78" d="M16 123Q33 104 43 80L71 77 100 123Z"/>
+            <path class="nightfall" fill="#795e46" d="M16 123Q33 104 43 80L71 77 100 123Z"/>
+            <path fill="var(--pages)" d="M43 123Q60 102 71 77 81 105 100 123Z"/>
+            <path fill="var(--ink)" d="M57 123Q69 108 71 94 73 108 86 123Z"/>
+            <path d="M68 72l5 9m1-9-6 11M44 80 8 123m63-46 39 47M33 120h7" stroke-width="1.2"/>
+        </g>
+        <g class="daylight">
+            <path d="M83 85l7 2-6 8Zm34 5 8-2-2 9Z" fill="#d9774d"/>
+            <path d="M100 90h8l-4 9Z" fill="#fff0b0"/>
+        </g>
+        <g class="nightfall">
+            <ellipse fill="url(#firelight)" cx="74" cy="119" rx="44" ry="26"/>
+            <path fill="#ffd481" d="M59 122Q68 110 71 100 74 110 84 122Z"/>
+            <path fill="#ffedad" d="M70 122V104Q72 115 76 122Z"/>
+            <g stroke-linecap="round" stroke="#ffdf95">
+                <path stroke-width="9" opacity=".14" d="M81 86h0m12 4h0m12 2h0m12-1h0m12-3h0"/>
+                <path stroke-width="4" d="M81 86h0m12 4h0m12 2h0m12-1h0m12-3h0"/>
+            </g>
+        </g>
+    </svg>
+    <svg class="camp-east" viewBox="0 0 160 150" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <g class="daylight kite" stroke="#765542" stroke-width="1.2">
+            <path d="M80 53C75 84 41 54 26 86" stroke-dasharray="2 3"/>
+            <path d="M88 17 102 35 80 55 69 29Z" fill="#fff7d9"/>
+            <path d="M88 17 85 32 69 29ZM85 32 102 35 80 55Z" fill="#de8052"/>
+            <path d="M75 58l-1 8 9-4Zm-24 6-3 9 10-3Z" stroke="none" fill="#d87951"/>
+        </g>
+        <g class="nightfall">
+            <path d="M24 49 43 31 58 38 79 26 99 45 89 59 72 51 79 26" stroke="#f5e2c1" opacity=".36"/>
+            <path d="M24 49h0m19-18h0m15 7h0m21-12h0m20 19h0m-10 14h0m-17-8h0" stroke="#ffedbd" stroke-width="3.6"/>
+            <path class="meteor" d="M120 14 156 1 123 16Z" opacity="0" fill="#fff8dc"/>
+        </g>
+    </svg>
+</button>

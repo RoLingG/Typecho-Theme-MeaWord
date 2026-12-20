@@ -125,7 +125,7 @@ img {
 }
 
 .dark .no-more {
-    color: #191919;
+    color: #799386;
 }
 
 .dark .post_list .post_loop_more a {
@@ -168,6 +168,30 @@ img {
 
 .dark .theme-switch i {
     color: #eed215;
+}
+
+/* Keep theme snapshots independent of document navigation. */
+html.dark { color-scheme: dark; }
+html.mea-theme-turn::view-transition { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+    html.mea-theme-turn::view-transition-group(root),
+    html.mea-theme-turn::view-transition-old(root),
+    html.mea-theme-turn::view-transition-new(root) {
+        animation-duration: 420ms;
+        animation-timing-function: cubic-bezier(.4,0,.2,1);
+    }
+    html.mea-theme-turn :is(.headbox,.post-loop,.post-box,.nei_top,.footer,.nav-sheet,#mea-shelf,#mea-shelf .post-box) {
+        transition-property: box-shadow, transform;
+    }
+    .theme-switch i { display:inline-block; transition:transform .32s ease; }
+    .theme-switch:active i { transform:scale(.83) rotate(-12deg); }
+    html.theme-fade :is(body,.post-loop,.post-box,.headbox,.nei_top,.nav-sheet,.snippet,.snippet-head,.table-panel td,.table-panel th,.toc-paper,.toc-open,.footer,.token,a,code,blockquote) {
+        transition:background-color .42s ease,color .36s ease,border-color .4s ease;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {scroll-behavior:auto!important}
+    html .scrollToTopBtn, html .headbox, html .head_top {animation:none;transition:none}
 }
 
 .dark .sidebar_box {
@@ -953,11 +977,15 @@ img {
 
 .no-more {
     opacity: 0;
-    text-align: center;
-    color: #eaeaea;
-    font-weight: 300;
-    font-size: 30px;
-    letter-spacing: 8px;
+    display: grid;
+    place-items: center;
+    min-height: 45px;
+    color: #98b4a4;
+    transition: opacity .36s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .no-more { transition: none; }
 }
 
 /*footer*/
@@ -989,6 +1017,71 @@ img {
 
 .footer p a {
     color: #7a7a7a;
+}
+
+.footer.footer-centered {
+    padding: 38px 0 max(42px, env(safe-area-inset-bottom));
+}
+.footer-credit {
+    max-width: min(836px, calc(100% - 100px));
+    margin: auto;
+    color: #526b5e;
+    overflow-wrap: anywhere;
+}
+.dark .footer-credit { color: #adbbb1; }
+.footer-credit p {
+    margin: 0;
+    color: inherit;
+    font-size: 14px;
+    line-height: 1.8;
+    font-weight: 400;
+}
+.footer-credit .footer-description {
+    margin-bottom: 9px;
+    font-size: 16px;
+    color: #2c493b;
+    text-wrap: balance;
+}
+.dark .footer-credit .footer-description { color: #e3ede6; }
+.footer-rights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 21px;
+}
+.footer-rights > span { position: relative; }
+.footer-rights > span + span::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -12px;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .5;
+}
+.footer-credit .footer-record { font-size: 13px; margin-top: 4px; }
+.footer .footer-credit a {
+    color: inherit;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+    transition: background-size .22s ease;
+}
+.footer .footer-credit a:is(:hover,:focus-visible) { background-size: 100% 1px; }
+.footer-credit a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (max-width: 820px) {
+    .footer.footer-centered { padding: 30px 22px max(86px, env(safe-area-inset-bottom)); }
+    .footer-credit { max-width: none; }
+    .footer-rights { flex-direction: column; align-items: center; }
+    .footer-rights > span + span::before { display: none; }
+}
+@media (max-width: 540px) {
+    .footer-credit p { font-size: 13px; }
+    .footer-credit .footer-description { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .footer .footer-credit a { transition: none; }
 }
 
 /*single*/
@@ -2058,6 +2151,11 @@ img {
 .showBtn {
     opacity: 1;
     transform: translateY(0)
+}
+
+.scrollToTopBtn:focus-visible { outline:2px solid currentColor;outline-offset:4px }
+@media(max-width:600px) {
+    .scrollToTopBtn {right:12px;bottom:max(12px,env(safe-area-inset-bottom))}
 }
 
 .nopic_des {
