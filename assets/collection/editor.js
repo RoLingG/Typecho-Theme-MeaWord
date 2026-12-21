@@ -14,6 +14,8 @@
         }
         #mea-editor {--ink:#263b47;--blue:#346f8e;--line:#e2e8e9;container-type:inline-size;margin:22px 0 16px;padding:20px clamp(12px,2vw,24px) 10px;background:white;border:1px solid #dae1e3;border-radius:10px;color:var(--ink);line-height:1.5}
         #mea-editor [hidden] {display:none!important}
+        /* Typecho 1.3 的 .field 使用 flex，会覆盖浏览器默认的 hidden 样式。 */
+        #custom-field .mea-managed-field {display:none!important}
         #mea-editor * {box-sizing:border-box}
         #mea-editor :is(.mea-head,.mea-tabs,.mea-row,.mea-actions,.mea-link,.mea-foot) {display:flex;align-items:center;gap:8px}
         #mea-editor .mea-head,#mea-editor .mea-foot {justify-content:space-between}
@@ -141,11 +143,31 @@
         return JSON.stringify([...sources.values()].map(field => field.value))
     }
     function initialize() {
+        // Typecho 1.2 使用 tr，1.3 使用 li.field。按表单里的字段顺序配对，
+        // 容器只用于隐藏原生行，不用它决定是否已有收藏。
         const existing = new Map()
-        for (const name of text.form.querySelectorAll('[name="fieldNames[]"]')) {
-            if (name.value.startsWith('mea_') && categories.has(name.value.slice(4))) {
-                existing.set(name.value, name.closest('tr'))
+        const controls = key => text.form.querySelectorAll('[name="' + key + '[]"]')
+        const names = controls('fieldNames')
+        const types = controls('fieldTypes')
+        const values = controls('fieldValues')
+        for (const [i,name] of names.entries()) {
+            const key = name.value.trim()
+            if (!key.startsWith('mea_') || !categories.has(key.slice(4))) continue
+            if (existing.has(key) || names.length !== types.length || names.length !== values.length) {
+                message.textContent = '收藏字段重复或不完整，请先备份并检查自定义字段 ' + key + '。'
+                return false
             }
+            existing.set(key, {name, type:types[i], control:values[i]})
+        }
+        for (const type of categories.keys()) {
+            const key = 'mea_' + type
+            const named = text.form.querySelectorAll('[name="fields[' + key + ']"]')
+            if (!named.length) continue
+            if (existing.has(key) || named.length > 1) {
+                message.textContent = '存在多份 ' + key + '，请先备份并检查自定义字段。'
+                return false
+            }
+            existing.set(key, {control:named[0]})
         }
         const legacy = !existing.size && !Object.keys(draftFields).length && text.value.trim()
         let records = []
@@ -157,23 +179,30 @@
         }
         for (const [type,label] of categories) {
             const key = 'mea_' + type
-            const row = existing.get(key)
+            const native = existing.get(key)
             const field = document.createElement('textarea')
-            // 保留最后一次有效输入，避免自动保存把未写完的 JSON 写到草稿。
-            const stored = document.createElement('input')
-            stored.type = 'hidden'
-            stored.name = 'fields[' + key + ']'
             field.dataset.category = type
             field.spellcheck = false
-            field.value = draftFields[key] ?? row?.querySelector('textarea').value ??
+            field.value = draftFields[key] ?? native?.control.value ??
                 JSON.stringify(records.filter(item => item.type === type).map(({type,...rest}) => rest), null, 2)
-            if (row) {
-                row.hidden = true
-                row.querySelectorAll('[name]').forEach(input => input.disabled = true)
+            // getFields() 支持按名称提交字符串。复用原值控件，只提交一份，
+            // 不让后面的原生空数组覆盖新值，也不打乱其他字段的三组索引。
+            const stored = native?.control ?? document.createElement('input')
+            if (native) {
+                if (native.name) {
+                    native.name.disabled = true
+                    native.type.disabled = true
+                }
+                const row = stored.closest('#custom-field tr, #custom-field li.field')
+                if (row) row.classList.add('mea-managed-field')
+            } else {
+                stored.type = 'hidden'
+                rawFields.append(stored)
             }
+            stored.name = 'fields[' + key + ']'
             const wrapper = document.createElement('label')
             wrapper.append(label + ' JSON · ' + key,field)
-            rawFields.append(wrapper,stored)
+            rawFields.append(wrapper)
             field.oninput = () => {
                 render()
                 if (!apply.disabled) text.dispatchEvent(new Event('input',{bubbles:true}))
@@ -528,7 +557,7 @@
         if (panel.hidden) return
         if (!ready && !initialize()) {
             apply.disabled = add.disabled = true
-            message.textContent = '请先备份现有正文，使用空白页面或有效的旧版收藏数组。'
+            if (!message.textContent) message.textContent = '请先备份现有正文，使用空白页面或有效的旧版收藏数组。'
             return
         }
         status()

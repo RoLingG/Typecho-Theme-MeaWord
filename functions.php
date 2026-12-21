@@ -60,7 +60,7 @@ class Meayair
             if ($fileNameCut[0] === 'write-page') {
                 $options = Helper::options();
                 $token = Typecho_Widget::widget('Widget_Security')->getToken('mea-collection');
-                echo '<script src="' . htmlspecialchars($options->themeUrl . '/assets/collection/editor.js', ENT_QUOTES)
+                echo '<script src="' . htmlspecialchars($options->themeUrl . '/assets/collection/editor.js?v=4', ENT_QUOTES)
                     . '" data-endpoint="' . htmlspecialchars($options->index, ENT_QUOTES)
                     . '" data-token="' . $token . '"></script>';
             }
