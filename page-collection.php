@@ -37,7 +37,7 @@ $tabs = array_intersect_key($labels, $groups);
 $escape = static function ($text) { return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
 $valid = static function ($url) { return preg_match('~^https?://~i', $url) && filter_var($url, FILTER_VALIDATE_URL); };
 ?>
-<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/collection/style.css?v=2'); ?>">
+<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/collection/style.css?v=3'); ?>">
 <main class="post-loop" id="mea-shelf">
 <div class="container"><div class="post-box">
     <header class="post-box-txt">
@@ -75,5 +75,5 @@ $valid = static function ($url) { return preg_match('~^https?://~i', $url) && fi
 </div></div>
 </main>
 <?php require __DIR__ . '/assets/collection/scene.html'; ?>
-<script src="<?php $this->options->themeUrl('assets/collection/shelf.js'); ?>"></script>
+<script src="<?php $this->options->themeUrl('assets/collection/shelf.js?v=2'); ?>"></script>
 <?php $this->need('common/footer.php'); ?>

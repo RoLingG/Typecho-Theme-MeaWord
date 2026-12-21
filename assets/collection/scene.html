@@ -11,7 +11,7 @@
 <ellipse cx="230" cy="117" rx="192" ry="5" fill="#203d34" opacity=".16"/>
 <g class="evening">
  <ellipse cx="91" cy="47" rx="80" ry="65" fill="url(#room-warm)"/>
- <ellipse cx="274" cy="63" rx="108" ry="69" fill="url(#room-cool)"/>
+ <ellipse class="screen-glow" cx="274" cy="63" rx="108" ry="69" fill="url(#room-cool)"/>
 </g>
 <g stroke="#3e504d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
  <!-- 落地灯、沙发 -->
@@ -63,10 +63,14 @@
   <path d="M-3.8-29l-.5 1.8m8.1-1.8.5 1.8"/>
   <path d="M-1-24.5Q0-25 1-24.5L0-22Z" fill="#f4c4b4" stroke-width="1"/>
  </g>
+ <!-- 左手手臂（从左肩伸向杯子外侧，放在杯身背后） -->
+ <g class="snack" data-hand="snack" fill="#faf9f2" stroke="#302c30">
+  <path d="M177 73Q189 74 195 79L192 87Q184 85 178 82Z"/>
+ </g>
  <!-- 绿马克杯 -->
  <g class="tv" data-gear="anime" stroke="#302c30">
-  <path d="M190 74q11-1 8 7-1 4-8 3" fill="none"/>
-  <path d="M174 70Q179 69 191 70Q194 71 192 84Q191 89 187 89H178Q173 88 174 70Z" fill="#c5ce89"/>
+  <path d="M189 74q10-1 8 7-1 4-9 3" fill="none"/>
+  <path d="M173 70Q178 69 189 70Q192 71 190 84Q189 89 185 89H177Q172 88 173 70Z" fill="#c5ce89"/>
  </g>
  <!-- 电视柜和木壳显像管电视 -->
  <g class="tv">
@@ -108,14 +112,14 @@
  </g>
   <!-- 正面握持，手柄与双腿共用中线 -->
   <g transform="translate(164.5 81)" stroke="#302c30" stroke-width="1.6" fill="#faf9f2">
-   <path class="game" data-hand d="M-15-8Q-23-6-21 3Q-20 8-13 6L-9-3M15-8Q23-6 21 3Q20 8 13 6L9-3"/>
+   <path class="game" data-hand="game" d="M-15-8Q-23-6-21 3Q-20 8-13 6L-9-3M15-8Q23-6 21 3Q20 8 13 6L9-3"/>
    <g class="game" data-gear="game">
    <path d="M-15 5Q-14-10-6-7H6Q14-10 15 5Q15 11 8 7L5 4H-5L-8 7Q-15 11-15 5Z" fill="#53647a"/>
    <path d="M-11-1h6m-3-3v6" stroke="#fff4cd" stroke-width="2"/>
    <circle cx="6.5" cy="0" r="1.6" fill="#ffad76" stroke="none"/>
    <circle cx="10" cy="-3" r="1.6" fill="#90e7df" stroke="none"/>
    </g>
-   <path class="game" data-hand d="M-19-1C-14-5-10 0-12 5Q-15 10-20 6Q-23 2-19-1ZM19-1C14-5 10 0 12 5Q15 10 20 6Q23 2 19-1Z"/>
+   <path class="game" data-hand="game" d="M-19-1C-14-5-10 0-12 5Q-15 10-20 6Q-23 2-19-1ZM19-1C14-5 10 0 12 5Q15 10 20 6Q23 2 19-1Z"/>
   </g>
  <g class="game">
   <path d="M242 115V89h120v26m-124-26h129v6H238Z" fill="#c99668"/>
@@ -144,8 +148,8 @@
  </g>
  <!-- 家庭放映室 -->
  <g class="movie" data-gear="movie">
-  <path d="M171 71h21l-4 18h-13Z" fill="#c4604e"/>
-  <path d="M185 71l4-9 6-1m-22 15h17" fill="none" stroke="#fff2ce" stroke-width="2.5"/>
+  <path d="M170 71h20l-4 18h-12Z" fill="#c4604e"/>
+  <path d="M183 71l4-9 6-1m-21 15h16" fill="none" stroke="#fff2ce" stroke-width="2.5"/>
  </g>
  <g class="movie">
   <path d="M232 18h132v83H232Z" fill="#ffebc6"/>
@@ -169,11 +173,85 @@
    <circle cx="373" cy="69" r="3"/>
   </g>
  </g>
- <g class="snack" fill="#faf9f2" stroke="#302c30">
-  <path d="M171 75Q181 73 180 80Q180 85 171 84Z"/>
+ <!-- 漫画阅读角：双手捧翻开的漫画单行本 + 原木三层漫画书柜 + 漫画分镜挂画 + 边桌书堆 -->
+ <g transform="translate(164.5 82)" stroke="#302c30" stroke-width="1.6" fill="#faf9f2">
+  <path class="comic" data-hand="comic" d="M-16-9Q-23-5-21 4Q-19 9-13 6L-9-4M16-9Q23-5 21 4Q19 9 13 6L9-4"/>
+  <g class="comic" data-gear="comic">
+   <!-- 翻开的漫画书封面与微弧书页 -->
+   <path d="M-16-8L0-5L16-8L18 9Q9 6 0 9Q-9 6-18 9Z" fill="#e69a6e"/>
+   <path d="M-14-10Q-7-12 0-8Q7-12 14-10L15 6Q7 4 0 7Q-7 4-15 6Z" fill="#fff8e3"/>
+   <path d="M0-8V7" fill="none" stroke="#8a6c56" stroke-width="1.4"/>
+   <path d="M-10-5h5m-5 4h6m4-4h6m-6 4h5" fill="none" stroke="#9aa39a" stroke-width="1.2"/>
+  </g>
+  <path class="comic" data-hand="comic" d="M-20-1C-15-4-11 0-13 5Q-16 9-20 5Q-23 2-20-1ZM20-1C15-4 11 0 13 5Q16 9 20 5Q23 2 20-1Z"/>
+ </g>
+ <g class="comic">
+  <!-- 三层原木漫画书柜 -->
+  <path d="M242 108l-2 8h5l2-8m88 0 2 8h5l-2-8" fill="#9e6d47"/>
+  <rect x="234" y="25" width="110" height="84" rx="4" fill="#c99668"/>
+  <rect x="240" y="31" width="98" height="72" rx="2" fill="#8b6244"/>
+  <!-- 两道层板 -->
+  <path d="M240 55h98v4h-98Zm0 24h98v4h-98Z" fill="#c99668"/>
+  <!-- 书柜顶小盆栽与横躺漫画 -->
+  <path d="M246 25v-6h26v6Z" fill="#f3dcb2"/>
+  <path d="M250 19v-5h20v5Z" fill="#7fb49b"/>
+  <path d="M324 19q-12-10-4-11 5 0 5 10 4-13 9-8 2 5-10 9Z" fill="#679673"/>
+  <path d="M318 17h13l-2 8h-9Z" fill="#fff2d1"/>
+  <!-- 顶层单行本（错落书脊 + 斜靠两本） -->
+  <path d="M243 55V36h6v19m1 0V34h7v21m1 0V37h6v18m1 0V35h6v20" fill="#f4dfb3"/>
+  <path d="M250 55V34h7v21" fill="#e18c67"/>
+  <path d="M265 55V35h6v20" fill="#87b6a4"/>
+  <path d="M274 37l5-1 5 19-5 1Z" fill="#d98567"/>
+  <path d="M281 38l5-1 5 18-5 1Z" fill="#92b9cb"/>
+  <path d="M303 55V35h7v20m1 0V37h6v18m1 0V34h7v21m1 0V36h7v19" fill="#e9d2a2"/>
+  <path d="M311 55V37h6v18" fill="#6f9c85"/>
+  <path d="M326 55V36h7v19" fill="#d9896c"/>
+  <!-- 中层：正面陈列展示的漫画封面 + 书列 -->
+  <path d="M243 79V61h6v18m1 0V62h6v17m1 0V60h7v19" fill="#f3dfb6"/>
+  <path d="M250 79V62h6v17" fill="#8db6c6"/>
+  <rect x="272" y="61" width="18" height="18" rx="1.5" fill="#fff5d9"/>
+  <path d="M275 65h12v6h-12Z" fill="#7cb19a" stroke="none"/>
+  <path d="M275 74h10" stroke="#c87958" stroke-width="1.5"/>
+  <path d="M298 79V60h7v19m1 0V62h6v17m1 0V61h7v18m1 0V60h6v19m1 0V63h6v16" fill="#f4dfb3"/>
+  <path d="M306 79V62h6v17" fill="#df8b68"/>
+  <path d="M321 79V60h6v19" fill="#79a690"/>
+  <!-- 底层：横叠漫画合集 + 竖排本 -->
+  <rect x="245" y="96" width="38" height="7" rx="1" fill="#e2946d"/>
+  <rect x="248" y="89" width="34" height="7" rx="1" fill="#f5e3be"/>
+  <rect x="246" y="83" width="32" height="6" rx="1" fill="#82b09c"/>
+  <path d="M292 103V86h7v17m1 0V85h6v18m1 0V87h7v16m1 0V85h7v18m1 0V86h6v17" fill="#f1dcb2"/>
+  <path d="M299 103V85h6v18" fill="#8fb7c8"/>
+  <path d="M315 103V85h7v18" fill="#d88565"/>
+  <!-- 墙面三格漫画分镜挂画 -->
+  <rect x="360" y="25" width="54" height="40" rx="3" fill="#fffaf0"/>
+  <rect x="364" y="29" width="21" height="15" fill="#d5eadc" stroke-width="1.2"/>
+  <rect x="389" y="29" width="21" height="15" fill="#f7dec0" stroke-width="1.2"/>
+  <rect x="364" y="47" width="46" height="14" fill="#e8f0f2" stroke-width="1.2"/>
+  <circle cx="374" cy="36" r="3.5" fill="#6b9a84" stroke="none"/>
+  <path d="M393 39l5-6 4 4 4-3v5Z" fill="#c97b5b" stroke="none"/>
+  <path d="M370 54h16m6 0h10" stroke="#7d8f86" stroke-width="1.5"/>
+  <!-- 右侧矮木边桌 + 翻开的漫画书（带轻翻书页动画） -->
+  <path d="M364 115V89h46v26m-50-26h54v5h-54Z" fill="#b78a65"/>
+  <rect x="366" y="82" width="22" height="7" rx="1" fill="#e7c998"/>
+  <rect x="368" y="76" width="20" height="6" rx="1" fill="#80af9a"/>
+  <!-- 桌上的翻开漫画书与轻翻书页 -->
+  <path d="M391 88q9-4 18 0q9-4 16 0v2h-34Z" fill="#fff6de"/>
+  <path class="comic-page" d="M409 88q-2-10-13-12q4 6 1 12Z" fill="#fffcf0" stroke-width="1.4"/>
+  <!-- 夜间书角柔和暖光 -->
+  <g class="evening" stroke="none">
+   <ellipse cx="290" cy="48" rx="68" ry="42" fill="url(#room-warm)" opacity=".75"/>
+   <ellipse cx="387" cy="52" rx="46" ry="38" fill="url(#room-warm)" opacity=".6"/>
+  </g>
+ </g>
+ <!-- 凯尔希右手自然垂放，左手从右侧握住杯子/杯把 -->
+ <g class="snack" data-hand="snack" fill="#faf9f2" stroke="#302c30">
+  <!-- 右手（画面左侧，搭在沙发扶手与腿旁） -->
   <path d="M150 76Q143 80 144 88L156 89L155 79"/>
   <path d="M142 90C141 82 157 81 157 89Q157 94 149 94Q143 94 142 90Z"/>
   <path d="M153 90l-1 3" stroke-width="1.3"/>
+  <!-- 左手小爪（画面右侧，从杯子右侧握住把手/杯壁，拇指微扣） -->
+  <path d="M188 76Q197 75 198 81Q198 87 190 86Q186 85 186 81Q186 77 188 76Z"/>
+  <path d="M190 80l3 0" stroke-width="1.3"/>
  </g>
 </g>
 </svg>

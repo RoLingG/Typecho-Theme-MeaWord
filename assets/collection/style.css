@@ -88,19 +88,23 @@
 }
 .nei_top:has(#mea-scene) { transition:background-color .5s; }
 #mea-scene { display:block; height:132px; width:100%; margin:auto; }
-#mea-scene .evening, #mea-scene .game, #mea-scene .movie, #mea-scene[data-type=game] .snack,
-#mea-scene:is([data-type=game],[data-type=movie]) .tv { opacity:0; }
+#mea-scene .evening, #mea-scene .game, #mea-scene .movie, #mea-scene .comic,
+#mea-scene:is([data-type=game],[data-type=comic]) .snack,
+#mea-scene:is([data-type=game],[data-type=movie],[data-type=comic]) .tv,
+#mea-scene[data-type=comic] .screen-glow { opacity:0; }
 .dark #mea-scene .evening, #mea-scene[data-type=game] .game,
-#mea-scene[data-type=movie] .movie { opacity:1; }
+#mea-scene[data-type=movie] .movie, #mea-scene[data-type=comic] .comic { opacity:1; }
 #mea-scene g { transition:opacity .45s; }
-#mea-scene [data-gear], #mea-scene .snack { transition:none; }
+#mea-scene [data-gear], #mea-scene .snack, #mea-scene [data-hand] { transition:none; }
 #mea-scene .reel { transform-box:fill-box; transform-origin:center; animation:mea-reel 6s linear infinite; }
 #mea-scene .cart { animation:mea-cart 7s linear infinite; }
 #mea-scene .pixel { animation:mea-hop 2.5s ease-in-out infinite; }
+#mea-scene .comic-page { transform-box:fill-box; transform-origin:100% 100%; animation:mea-flip 5.4s ease-in-out infinite; }
 #mea-scene .eyes { animation:mea-blink 6s infinite; }
 @keyframes mea-reel { to { transform:rotate(360deg) } }
 @keyframes mea-cart { from { transform:translateX(-42px) } to { transform:translateX(58px) } }
 @keyframes mea-hop { 0%,60%,100% { transform:translateY(0) } 80% { transform:translateY(-10px) } }
+@keyframes mea-flip { 0%,58%,100% { transform:scaleX(1) rotate(0deg) } 72% { transform:scaleX(.18) rotate(8deg) } 86% { transform:scaleX(-.92) rotate(0deg) } }
 @keyframes mea-blink { 0%,94%,98%,100% { opacity:1 } 96% { opacity:0 } }
 @media(prefers-reduced-motion:reduce) {
     #mea-shelf *::before,#mea-shelf *::after { transition:none!important; }

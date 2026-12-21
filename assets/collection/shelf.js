@@ -4,8 +4,8 @@
     document.querySelector('.nei_top').append(scene)
     const groups = [...shelf.querySelectorAll('[data-group]')]
     const tabs = shelf.querySelectorAll('[data-tab]')
-    const anchor={anime:[188,77],movie:[185,78],game:[142,50]}
-    const box={anime:[170,66,31,26],movie:[168,58,30,34],game:[127,13,77,80]}
+    const anchor={anime:[187,77],movie:[184,78],comic:[166,80],game:[142,50]}
+    const box={anime:[169,66,31,26],movie:[167,58,30,34],comic:[144,68,42,26],game:[127,13,77,80]}
     function make(tag, attrs, parent = scene) {
         const node = document.createElementNS(scene.namespaceURI, tag)
         for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value)
@@ -25,19 +25,22 @@
        overlay.replaceChildren()
     }
     reduced.addEventListener?.('change',clearGear)
-    function outfit(key) {
-       return key==='comic'?'anime':key
+    function handGroup(key) {
+       return (key==='game' || key==='comic') ? key : 'snack'
     }
     function changeScene(key) {
-       const from=outfit(scene.dataset.type), to=outfit(key)
+       const from=scene.dataset.type, to=key
        clearGear()
        scene.dataset.type=key
        if (!anchor[from] || !anchor[to] || from===to || reduced.matches || !scene.animate) return
        // 只移动配件，双手在指针换装的空隙切换。
-       if (from==='game' || to==='game') {
-           for (const node of scene.querySelectorAll('[data-hand], .snack')) {
-               const incoming=node.matches('.snack') ? to!=='game' : to==='game'
-               animate(node,[{opacity:incoming?0:1},{opacity:incoming?1:0}],90,incoming?660:570)
+       const fromHand=handGroup(from), toHand=handGroup(to)
+       if (fromHand!==toHand) {
+           for (const node of scene.querySelectorAll('[data-hand='+fromHand+']')) {
+               animate(node,[{opacity:1},{opacity:0}],90,570)
+           }
+           for (const node of scene.querySelectorAll('[data-hand='+toHand+']')) {
+               animate(node,[{opacity:0},{opacity:1}],90,660)
            }
        }
        drag(from,to)
