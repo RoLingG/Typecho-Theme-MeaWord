@@ -2,8 +2,68 @@ html {scrollbar-gutter:stable}
 html.mea-restoring {overflow-anchor:none}
 .post-next-prev a:focus-visible {outline:2px solid var(--bs-main);outline-offset:4px}
 @media(prefers-reduced-motion:no-preference){
- html:not(.mea-turning)::view-transition-old(root){animation:page-out .22s ease-in both}
- html:not(.mea-turning)::view-transition-new(root){animation:page-in .34s .04s cubic-bezier(.22,.72,.24,1) both}
+ html[data-mea-paper=unfold] .post-box,
+ html[data-mea-paper=unfold] .missing-page .error-sheet {
+  opacity:0;
+  transform:scale(.95);
+ }
+ html[data-mea-paper=crumple] .post-box,
+ html[data-mea-paper=crumple] .missing-page .error-sheet {
+  pointer-events:none;
+ }
+ html[data-mea-paper=unfold] #mea-scene {
+  opacity:0;
+  transform:translateY(6px);
+ }
+ html[data-mea-paper=crumple] #mea-scene {
+  transition:opacity .18s ease-out,transform .22s ease-in;
+  opacity:0;
+  transform:translateY(-4px) scale(.97);
+ }
+ .mea-paper-overlay {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:110;
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  opacity:0;
+  visibility:hidden;
+ }
+ .mea-paper-overlay.active {
+  opacity:1;
+  visibility:visible;
+ }
+ .mea-paper-stage {
+  --p-lit:#fffefb;
+  --p-mid:#f3f6f1;
+  --p-shade:#dce6de;
+  --p-deep:#bfd0c3;
+  --p-back:#eef3ec;
+  --p-ink:#5f7568;
+  --p-line:#a4b5aa;
+  --p-shadow:rgba(24,46,36,.18);
+  width:min(760px,88vw);
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 18px 26px rgba(20,42,32,.12));
+ }
+ html.dark .mea-paper-stage {
+  --p-lit:#383d3a;
+  --p-mid:#2a2e2c;
+  --p-shade:#212523;
+  --p-deep:#161917;
+  --p-back:#303532;
+  --p-ink:#8fa396;
+  --p-line:#57635c;
+  --p-shadow:rgba(0,0,0,.44);
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.42));
+ }
+ .mea-paper-stage .sm-frame {display:none}
+ .mea-paper-stage .sm-frame.show {display:block}
+ html:not(.mea-turning):not([data-mea-paper])::view-transition-old(root){animation:page-out .22s ease-in both}
+ html:not(.mea-turning):not([data-mea-paper])::view-transition-new(root){animation:page-in .34s .04s cubic-bezier(.22,.72,.24,1) both}
  .post-next-prev a {transition:color .18s,translate .24s ease}
  .post-prev {--nudge:-5px}
  .post-next {--nudge:5px}
@@ -43,4 +103,3 @@ html.mea-restoring {overflow-anchor:none}
  @keyframes page-out{to{opacity:0;transform:translateY(-8px)}}
  @keyframes page-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 }
-

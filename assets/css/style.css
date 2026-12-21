@@ -13,6 +13,13 @@ body {
     color: #333;
     font-size: 14px;
     word-break: break-all;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bs-backguound);
+    background-image: url(../img/xt.svg);
+    background-attachment: fixed;
 }
 
 p {
@@ -236,6 +243,13 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
 
 .dark .post_go {
     border: 2px solid var(--bs-main);
+}
+
+.headbox,
+.nei_top,
+#banner,
+.footer {
+    flex-shrink: 0;
 }
 
 /*head*/
@@ -637,7 +651,8 @@ html.mea-theme-turn::view-transition { pointer-events: none; }
     position: relative;
     background-image: url(../img/xt.svg);
     background-attachment: fixed;
-    min-height: calc(100vh - 378px);
+    flex: 1 0 auto;
+    min-height: 0;
 }
 
 .post-loop .post-box {

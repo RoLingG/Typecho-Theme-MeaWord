@@ -25,15 +25,20 @@ try {
 <meta name='robots' content='max-image-preview:large' />
 <link rel='stylesheet' id='bootstrap-css' href='<?php $this->options->themeUrl('assets/css/bootstrap.min.css'); ?>' type='text/css' media='all' />
 <link rel='stylesheet' id='bifont-css' href='<?php $this->options->themeUrl('assets/css/bootstrap-icons.css'); ?>' type='text/css' media='all' />
-<link rel='stylesheet' id='stylecss-css' href='<?php $this->options->themeUrl('assets/css/style.css?ver=2.0.1.12'); ?>' type='text/css' media='all' />
+<link rel='stylesheet' id='stylecss-css' href='<?php $this->options->themeUrl('assets/css/style.css?ver=2.0.1.13'); ?>' type='text/css' media='all' />
 <?php if ($this->is('post') || $this->is('page')): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/css/comments.css?v=7'); ?>">
 <?php endif; ?>
-<?php if ($this->is('post') || $this->is('index') || $this->is('archive') || $this->is('category') || $this->is('tag') || $this->is('search')): ?>
+<?php
+$meaTurnMode = $this->is('post')
+    ? 'post'
+    : (($this->is('index') || $this->is('archive') || $this->is('category') || $this->is('tag') || $this->is('search')) ? 'home' : 'page');
+?>
+<?php if ($meaTurnMode !== 'page' || $this->is('page')): ?>
 <style>@view-transition {navigation:auto}</style>
-<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/turn/style.css?v=3'); ?>">
-<script data-mea-turn="<?php echo $this->is('post') ? 'post' : 'home'; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=3'); ?>"></script>
 <?php endif; ?>
+<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/turn/style.css?v=6'); ?>">
+<script data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=6'); ?>"></script>
 <?php if ($this->is('post')): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/style.css?v=3'); ?>">
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/notes.css'); ?>">

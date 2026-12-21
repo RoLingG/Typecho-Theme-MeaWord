@@ -1,6 +1,6 @@
-#mea-shelf { --faint: #737774; --rule: #8883; z-index: 1; transition: background-color .5s; }
+#mea-shelf { --faint: #737774; --rule: #8883; z-index: 1; padding-bottom: 64px; transition: background-color .5s; }
 .dark #mea-shelf { --faint: #aaa; color: #ddd; }
-#mea-shelf .post-box { top: -18px; margin-bottom: 64px; padding: 48px clamp(24px, 9vw, 160px) 80px; transition: background-color .5s,color .5s; }
+#mea-shelf .post-box { top: -18px; padding: 48px clamp(24px, 9vw, 160px) 80px; transition: background-color .5s,color .5s; }
 #mea-shelf .post-box-txt { margin: 0 0 14px; }
 #mea-shelf .latest_post { margin: 0; padding-bottom: 14px; }
 #mea-shelf .latest_post:after { background: var(--rule); }
