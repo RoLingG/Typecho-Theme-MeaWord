@@ -88,23 +88,49 @@
 }
 .nei_top:has(#mea-scene) { transition:background-color .5s; }
 #mea-scene { display:block; height:132px; width:100%; margin:auto; }
-#mea-scene .evening, #mea-scene .game, #mea-scene .movie, #mea-scene .comic,
+#mea-scene .evening, .dark #mea-scene .day-only, #mea-scene .game, #mea-scene .movie, #mea-scene .comic, #mea-scene .bunny,
 #mea-scene:is([data-type=game],[data-type=comic]) .snack,
 #mea-scene:is([data-type=game],[data-type=movie],[data-type=comic]) .tv,
 #mea-scene[data-type=comic] .screen-glow { opacity:0; }
-.dark #mea-scene .evening, #mea-scene[data-type=game] .game,
-#mea-scene[data-type=movie] .movie, #mea-scene[data-type=comic] .comic { opacity:1; }
+.dark #mea-scene .evening, html:not(.dark) #mea-scene .day-only, #mea-scene[data-type=game] .game,
+#mea-scene[data-type=movie] .movie, #mea-scene[data-type=comic] .comic,
+html:not(.dark) #mea-scene[data-type=anime] .b-anime-day,
+html.dark #mea-scene[data-type=anime] .b-anime-night,
+html:not(.dark) #mea-scene[data-type=movie] .b-movie-day,
+html.dark #mea-scene[data-type=movie] .b-movie-night,
+html:not(.dark) #mea-scene[data-type=comic] .b-comic-day,
+html.dark #mea-scene[data-type=comic] .b-comic-night,
+html:not(.dark) #mea-scene[data-type=game] .b-game-day,
+html.dark #mea-scene[data-type=game] .b-game-night { opacity:1; }
 #mea-scene g { transition:opacity .45s; }
 #mea-scene [data-gear], #mea-scene .snack, #mea-scene [data-hand] { transition:none; }
 #mea-scene .reel { transform-box:fill-box; transform-origin:center; animation:mea-reel 6s linear infinite; }
-#mea-scene .cart { animation:mea-cart 7s linear infinite; }
+#mea-scene .star-twinkle { animation:mea-twinkle 4.2s ease-in-out infinite alternate; }
+#mea-scene .cloud-drift { animation:mea-cloud 12s ease-in-out infinite alternate; }
+#mea-scene .mono-cut { opacity:0; animation:mea-monocut 8.5s steps(1) infinite; }
+#mea-scene .rain-a { animation:mea-rain-a .68s linear infinite; }
+#mea-scene .rain-b { animation:mea-rain-b .91s linear infinite; }
+#mea-scene .rain-c { animation:mea-rain-c .56s linear infinite; }
+#mea-scene .storm-flash { opacity:0; animation:mea-flash 7.5s ease-out infinite; }
 #mea-scene .pixel { animation:mea-hop 2.5s ease-in-out infinite; }
-#mea-scene .comic-page { transform-box:fill-box; transform-origin:100% 100%; animation:mea-flip 5.4s ease-in-out infinite; }
+#mea-scene .ribbon-sway { transform-box:fill-box; transform-origin:50% 0%; animation:mea-sway 4.6s ease-in-out infinite; }
+#mea-scene .tea-steam { animation:mea-steam 3.4s ease-in-out infinite; }
+#mea-scene .bunny-zzz { animation:mea-zzz 3.2s ease-in-out infinite; }
+#mea-scene .bunny-cheer { transform-box:fill-box; transform-origin:50% 85%; animation:mea-cheer 1.6s ease-in-out infinite; }
 #mea-scene .eyes { animation:mea-blink 6s infinite; }
 @keyframes mea-reel { to { transform:rotate(360deg) } }
-@keyframes mea-cart { from { transform:translateX(-42px) } to { transform:translateX(58px) } }
+@keyframes mea-twinkle { from { opacity:.7 } to { opacity:1 } }
+@keyframes mea-cloud { from { transform:translateX(-4px) } to { transform:translateX(14px) } }
+@keyframes mea-monocut { 0%,88%,93%,100% { opacity:0 } 89%,92% { opacity:1 } }
+@keyframes mea-rain-a { from { stroke-dashoffset:24 } to { stroke-dashoffset:0 } }
+@keyframes mea-rain-b { from { stroke-dashoffset:27 } to { stroke-dashoffset:0 } }
+@keyframes mea-rain-c { from { stroke-dashoffset:31 } to { stroke-dashoffset:0 } }
+@keyframes mea-flash { 0%,78%,85%,100% { opacity:0 } 80% { opacity:1 } 82% { opacity:.25 } 83.5% { opacity:.85 } }
 @keyframes mea-hop { 0%,60%,100% { transform:translateY(0) } 80% { transform:translateY(-10px) } }
-@keyframes mea-flip { 0%,58%,100% { transform:scaleX(1) rotate(0deg) } 72% { transform:scaleX(.18) rotate(8deg) } 86% { transform:scaleX(-.92) rotate(0deg) } }
+@keyframes mea-sway { 0%,100% { transform:rotate(-3deg) } 50% { transform:rotate(4deg) } }
+@keyframes mea-steam { 0%,100% { opacity:0; transform:translateY(2px) } 50% { opacity:.75; transform:translateY(-3px) } }
+@keyframes mea-zzz { 0%,100% { opacity:0; transform:translate(0,3px) scale(.85) } 40%,65% { opacity:.9; transform:translate(3px,-5px) scale(1) } }
+@keyframes mea-cheer { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-2.2px) } }
 @keyframes mea-blink { 0%,94%,98%,100% { opacity:1 } 96% { opacity:0 } }
 @media(prefers-reduced-motion:reduce) {
     #mea-shelf *::before,#mea-shelf *::after { transition:none!important; }

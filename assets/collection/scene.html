@@ -2,7 +2,9 @@
 <defs>
  <radialGradient id="room-warm"><stop stop-color="#ffe3a0" stop-opacity=".52"/><stop offset="1" stop-color="#ffbc59" stop-opacity="0"/></radialGradient>
  <radialGradient id="room-cool"><stop stop-color="#86edff" stop-opacity=".45"/><stop offset="1" stop-color="#89cefa" stop-opacity="0"/></radialGradient>
+ <radialGradient id="rain-glow" cx="50%" cy="32%" r="62%"><stop offset="0%" stop-color="#8fb4c9" stop-opacity=".55"/><stop offset="55%" stop-color="#4e6f85" stop-opacity=".25"/><stop offset="100%" stop-color="#233749" stop-opacity="0"/></radialGradient>
  <clipPath id="room-glass"><rect x="244" y="42" width="55" height="40" rx="7"/></clipPath>
+ <clipPath id="movie-frame"><rect x="239" y="34" width="118" height="50"/></clipPath>
  <g id="room-spool" fill="#53605b">
   <circle r="12" fill="#dfd4b9" stroke="#42534f" stroke-width="1.7"/>
   <circle r="2"/><circle cy="-7" r="3"/><circle cy="7" r="3"/><circle cx="-7" r="3"/><circle cx="7" r="3"/>
@@ -48,24 +50,193 @@
  </g>
  <rect x="113" y="73" width="29" height="37" rx="8" fill="#94bba7"/>
  <path d="M118 82q1-6 9-5" fill="none" stroke="#c3d9b8"/>
- <!-- 沙发旁的长耳兔，双脚朝前 -->
+ <!-- 沙发旁的长耳兔：4 分类 × 昼夜 = 8 种专属姿势 -->
  <g transform="translate(111 116)" stroke="#38292c" stroke-width="1.65">
   <ellipse cy="0" rx="12" ry="1.6" fill="#263632" opacity=".18" stroke="none"/>
-  <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
-  <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
-  <g fill="#805957">
-   <ellipse cx="-5.8" cy="-12.7" rx="2.4" ry="2.7"/>
-   <ellipse cx="5.8" cy="-12.7" rx="2.4" ry="2.7"/>
-   <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
-   <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
-   <path d="M-7.5-36C-12-47-9-54-5-53Q0-52-2-37H2C0-51 4-55 8-53Q13-50 7.5-36C15-32 16-21 9-18Q0-13-9-18C-16-22-14-32-7.5-36Z"/>
+
+  <!-- 1. 番剧 · 白天：乖巧端坐，举爪向电视打招呼 -->
+  <g class="bunny b-anime-day">
+   <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
+   <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-6.2" cy="-12.5" rx="2.3" ry="2.6"/>
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <path d="M-7.5-36C-12-47-9-54-5-53Q0-52-2-37H2C0-51 4-55 8-53Q13-50 7.5-36C15-32 16-21 9-18Q0-13-9-18C-16-22-14-32-7.5-36Z"/>
+    <!-- 抬起的小短爪放在最上层，清晰向右侧招手 -->
+    <path d="M6.8-14.5Q12.5-15.5 14.5-20.5Q15.5-23.2 12.6-23.5Q10.5-23.2 9.2-19.5Q7.5-17.2 5.4-16.2"/>
+   </g>
+   <path d="M-2.8-29.2l-.3 1.8m8.4-1.8.3 1.8"/>
+   <path d="M.2-24.5Q1.2-25 2.2-24.5L1.2-22Z" fill="#f4c4b4" stroke-width="1"/>
   </g>
-  <path d="M-3.8-29l-.5 1.8m8.1-1.8.5 1.8"/>
-  <path d="M-1-24.5Q0-25 1-24.5L0-22Z" fill="#f4c4b4" stroke-width="1"/>
+
+  <!-- 2. 番剧 · 黑夜：单耳软软垂落，闭眼打盹 + 飘动小 z -->
+  <g class="bunny b-anime-night">
+   <path d="M-7.5-17Q-11-12-8.5-9L-10-3.5Q-9 0 0-1Q9 0 10-3.5L8.5-9Q11-12 7.5-17Z" fill="#474150"/>
+   <path d="M-4-16H4L3-11.5L0-9.5L-3-11.5Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-3.6" cy="-11.5" rx="2.4" ry="2.2"/>
+    <ellipse cx="3.6" cy="-11.5" rx="2.4" ry="2.2"/>
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.4" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.4" fill="#514049"/>
+    <!-- 软软垂下的左长耳（画在头后面，轮廓干干净净无重叠结） -->
+    <path d="M-7.5-34C-16.5-35-20-26-16.5-20.5C-14.2-17.5-10-20.5-10.5-27Z"/>
+    <!-- 头部与竖立的右长耳 -->
+    <path d="M-7.5-34C-14.5-31-15-20.5-8.5-17Q0-12.5 8.5-17C15-20.5 14.5-31 7-35C11.5-46 9-53 5-52Q1-51 2-36C-1.5-36.8-5-35.8-7.5-34Z"/>
+   </g>
+   <!-- 弯弯睡眼 -->
+   <path d="M-6.2-27q2.2 1.8 4.4 0m3.6 0q2.2 1.8 4.4 0" fill="none" stroke-width="1.45"/>
+   <path d="M-1-23.2Q0-23.7 1-23.2L0-21Z" fill="#f4c4b4" stroke-width="1"/>
+   <path class="bunny-zzz" d="M9-41h4l-4 4h4" fill="none" stroke="#f5e3b0" stroke-width="1.35"/>
+  </g>
+
+  <!-- 3. 电影 · 白天：双耳竖起，双爪捧迷你爆米花桶看银幕 -->
+  <g class="bunny b-movie-day">
+   <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
+   <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <path d="M-7.5-36C-13-47-10-54-5.5-53Q-1-52-2-37H2C1-52 5-54 9.5-52Q13.5-49 7.5-36C15-32 16-21 9-18Q0-13-9-18C-16-22-14-32-7.5-36Z"/>
+   </g>
+   <!-- 迷你红白爆米花桶 -->
+   <g transform="translate(1 -11)">
+    <circle cx="-3" cy="-5.2" r="2.2" fill="#fff2c2" stroke-width="1.1"/>
+    <circle cx="0" cy="-6" r="2.4" fill="#ffe69e" stroke-width="1.1"/>
+    <circle cx="3" cy="-5.2" r="2.2" fill="#fff2c2" stroke-width="1.1"/>
+    <path d="M-5.5-4.5H5.5L4.2 5.5H-4.2Z" fill="#fff5e6" stroke-width="1.3"/>
+    <path d="M-2.6-4.2L-2 5.2M2.6-4.2L2 5.2" stroke="#c85c4b" stroke-width="1.8"/>
+   </g>
+   <g fill="#805957">
+    <ellipse cx="-5.6" cy="-11.2" rx="2.3" ry="2.2"/>
+    <ellipse cx="7.4" cy="-11.2" rx="2.3" ry="2.2"/>
+   </g>
+   <path d="M-2.6-29.5l-.2 1.8m8.2-1.8.2 1.8"/>
+   <path d="M.4-24.8Q1.4-25.3 2.4-24.8L1.4-22.3Z" fill="#f4c4b4" stroke-width="1"/>
+  </g>
+
+  <!-- 4. 电影 · 黑夜：被肖申克感动落泪，双耳半耷拉 + 举小白手帕擦眼角 -->
+  <g class="bunny b-movie-night">
+   <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
+   <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-5.8" cy="-12.5" rx="2.3" ry="2.5"/>
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <!-- 半耷拉长兔耳：耳根先向上竖起再向外软软折垂 -->
+    <path d="M-2.2-35.5C-4.5-47.5-11.5-49.5-17.2-40.5C-19.2-37-15.2-33.5-12-36.8C-9.5-39.2-8-38.5-7.5-34.5Z"/>
+    <path d="M2.2-35.5C4.5-47.5 11.5-49.5 17.2-40.5C19.2-37 15.2-33.5 12-36.8C9.5-39.2 8-38.5 7.5-34.5Z"/>
+    <!-- 圆润兔头 -->
+    <path d="M-8-34C-14.5-30.5-14.5-20-8-17Q0-13 8-17C14.5-20 14.5-30.5 8-34C3.5-36.8-3.5-36.8-8-34Z"/>
+   </g>
+   <!-- 委屈感动八字眼（外低内高）+ 晶莹蓝泪珠 -->
+   <path d="M-6-27.2l3.4-1.3m8.6 1.3l-3.4-1.3" fill="none" stroke-width="1.45"/>
+   <circle cx="-4.8" cy="-24.3" r="1.5" fill="#9bd8f0" stroke="none"/>
+   <path d="M-1-24Q0-24.5 1-24L0-21.6Z" fill="#f4c4b4" stroke-width="1"/>
+   <!-- 举起的小白手帕与右爪 -->
+   <path d="M4.2-24.8L10.6-23.5L9.4-16.8L3.6-18.2Z" fill="#faf9f2" stroke-width="1.25"/>
+   <ellipse cx="7.4" cy="-17.2" rx="2.4" ry="2.2" fill="#805957"/>
+  </g>
+
+  <!-- 5. 漫画 · 白天：双耳一竖一斜，低头捧迷你漫画翻看 -->
+  <g class="bunny b-comic-day">
+   <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
+   <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <!-- 左耳直竖，右耳俏皮外斜 -->
+    <path d="M-7.5-36C-11.5-47-8.5-54-4.5-53Q0-52-2-37H2C4-49 11-50 13.5-46Q15.5-42 8-35C15-31 15.5-20.5 8.5-17.5Q0-13-8.5-17.5C-15.5-21-14-31.5-7.5-36Z"/>
+   </g>
+   <!-- 膝前翻开的小漫画本 -->
+   <g transform="translate(0 -11)">
+    <path d="M-8-4.5L0-2.5L8-4.5L9 5.5Q4.5 3.5 0 5.5Q-4.5 3.5-9 5.5Z" fill="#e59a6e" stroke-width="1.2"/>
+    <path d="M-6.8-5.5Q-3.5-6.5 0-4Q3.5-6.5 6.8-5.5L7.4 3.5Q3.5 2 0 4Q-3.5 2-7.4 3.5Z" fill="#fff7e2" stroke-width="1.15"/>
+    <path d="M0-4V4" stroke="#8a6c56" stroke-width="1"/>
+   </g>
+   <g fill="#805957">
+    <ellipse cx="-7.2" cy="-10.8" rx="2.2" ry="2.1"/>
+    <ellipse cx="7.2" cy="-10.8" rx="2.2" ry="2.1"/>
+   </g>
+   <!-- 低头看书的视线 -->
+   <path d="M-4.2-26.8l-.2 1.5m8.6-1.5.2 1.5"/>
+   <path d="M-1-22.8Q0-23.2 1-22.8L0-20.8Z" fill="#f4c4b4" stroke-width="1"/>
+  </g>
+
+  <!-- 6. 漫画 · 黑夜：披暖色小毯子，双耳半耷拉靠着沙发熟睡 -->
+  <g class="bunny b-comic-night">
+   <!-- 暖米绿小毯子裹成圆滚滚一团 -->
+   <path d="M-9.5-18Q-13-10-10.5-2Q0 1 10.5-2Q13-10 9.5-18Z" fill="#c9d6a3"/>
+   <path d="M-9-11Q0-8.5 9-11M-9.5-6Q0-3.5 9.5-6" fill="none" stroke="#99aa78" stroke-width="1.3"/>
+   <g fill="#805957">
+    <!-- 半耷拉兔耳：耳根微立，耳尖困倦地向两侧折下 -->
+    <path d="M-2.2-34.5C-4.5-45.5-12-46.5-17.5-36.5C-19.5-32.8-15.2-29.8-12.2-33.5C-9.8-36.5-8.2-36.5-7.5-33Z"/>
+    <path d="M2.2-34.5C4.5-45.5 12-46.5 17.5-36.5C19.5-32.8 15.2-29.8 12.2-33.5C9.8-36.5 8.2-36.5 7.5-33Z"/>
+    <path d="M-8-33C-14.5-29.5-14.5-19.5-8-16.5Q0-12.5 8-16.5C14.5-19.5 14.5-29.5 8-33C3.5-35.8-3.5-35.8-8-33Z"/>
+   </g>
+   <path d="M-6-26.2q2.1 1.7 4.2 0m3.6 0q2.1 1.7 4.2 0" fill="none" stroke-width="1.45"/>
+   <path d="M-1-22.4Q0-22.9 1-22.4L0-20.4Z" fill="#f4c4b4" stroke-width="1"/>
+  </g>
+
+  <!-- 7. 游戏 · 白天：双耳张开，月牙笑眼 + 双爪捧 FC 红白机手柄开心双排 -->
+  <g class="bunny b-game-day">
+   <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
+   <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <!-- 兴奋外张的双耳 -->
+    <path d="M-7.5-36C-15-46-14-53-9.5-52Q-4.5-50-3-37H3C4.5-50 9.5-52 13.5-49Q16-45 7.5-36C15-32 16-21 9-18Q0-13-9-18C-16-22-14-32-7.5-36Z"/>
+   </g>
+   <!-- 经典 FC 红白机手柄 + 双爪兴奋微晃（外层定位在胸前，内层单独做微晃动画） -->
+   <g transform="translate(0 -11)"><g class="bunny-cheer">
+    <rect x="-8.5" y="-4.5" width="17" height="9" rx="1.6" fill="#9c3533" stroke="#302c30" stroke-width="1.25"/>
+    <rect x="-7.2" y="-3.2" width="14.4" height="6.4" rx=".8" fill="#ebd29b" stroke="none"/>
+    <path d="M-5.5 0h3.6m-1.8-1.8v3.6" stroke="#2c2a2e" stroke-width="1.35"/>
+    <path d="M-1 1.3h1.6m1 0h1.6" stroke="#5c4738" stroke-width=".9"/>
+    <circle cx="3.2" cy=".8" r="1.15" fill="#a82f2e" stroke="none"/>
+    <circle cx="5.8" cy="-.3" r="1.15" fill="#a82f2e" stroke="none"/>
+    <ellipse cx="-8.5" cy=".3" rx="2.4" ry="2.2" fill="#805957"/>
+    <ellipse cx="8.5" cy=".3" rx="2.4" ry="2.2" fill="#805957"/>
+   </g></g>
+   <!-- 开心月牙笑眼 -->
+   <path d="M-6.2-27.5q2.1-2.2 4.2 0m4 0q2.1-2.2 4.2 0" fill="none" stroke-width="1.55"/>
+   <path d="M-1-24.2Q0-24.7 1-24.2L0-21.8Z" fill="#f4c4b4" stroke-width="1"/>
+  </g>
+
+  <!-- 8. 游戏 · 黑夜：戴迷你青灯耳机 + 双爪稳握 FC 红白机手柄深夜联机 -->
+  <g class="bunny b-game-night">
+   <path d="M-7-18Q-11-13-8-10L-10-4Q-9 0 0-1Q9 0 10-4L8-10Q11-13 7-18Z" fill="#474150"/>
+   <path d="M-4-17H4L3-12L0-10L-3-12Z" fill="#ded8dc" stroke="none"/>
+   <g fill="#805957">
+    <ellipse cx="-5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <ellipse cx="5.1" cy="-2" rx="2.8" ry="2.5" fill="#514049"/>
+    <path d="M-7.5-36C-12-47-9-54-5-53Q0-52-2-37H2C0-51 4-55 8-53Q13-50 7.5-36C15-32 16-21 9-18Q0-13-9-18C-16-22-14-32-7.5-36Z"/>
+   </g>
+   <!-- 迷你同款电竞小耳机（头梁跨在两耳间，耳罩发微青光） -->
+   <path d="M-12.8-27.5C-13-39.5 13-39.5 12.8-27.5" fill="none" stroke="#384349" stroke-width="2.4"/>
+   <rect x="-15.2" y="-31.5" width="4.4" height="8.5" rx="2.2" fill="#526277" stroke="#302c30" stroke-width="1.3"/>
+   <rect x="10.8" y="-31.5" width="4.4" height="8.5" rx="2.2" fill="#526277" stroke="#302c30" stroke-width="1.3"/>
+   <path d="M-13-29v3.5m26-3.5v3.5" stroke="#8ee2de" stroke-width="1.4"/>
+   <!-- 经典 FC 红白机手柄 + 双爪专注搓招 -->
+   <g transform="translate(0 -11)">
+    <rect x="-8.5" y="-4.5" width="17" height="9" rx="1.6" fill="#9c3533" stroke="#302c30" stroke-width="1.25"/>
+    <rect x="-7.2" y="-3.2" width="14.4" height="6.4" rx=".8" fill="#ebd29b" stroke="none"/>
+    <path d="M-5.5 0h3.6m-1.8-1.8v3.6" stroke="#2c2a2e" stroke-width="1.35"/>
+    <path d="M-1 1.3h1.6m1 0h1.6" stroke="#5c4738" stroke-width=".9"/>
+    <circle cx="3.2" cy=".8" r="1.15" fill="#a82f2e" stroke="none"/>
+    <circle cx="5.8" cy="-.3" r="1.15" fill="#a82f2e" stroke="none"/>
+    <ellipse cx="-8.5" cy=".3" rx="2.4" ry="2.2" fill="#805957"/>
+    <ellipse cx="8.5" cy=".3" rx="2.4" ry="2.2" fill="#805957"/>
+   </g>
+   <!-- 微微向右凝视像素屏的专注眼神 -->
+   <path d="M-2.2-29l-.2 1.8m7.8-1.8.2 1.8"/>
+   <path d="M.4-24.4Q1.4-24.9 2.4-24.4L1.4-22Z" fill="#f4c4b4" stroke-width="1"/>
+  </g>
  </g>
- <!-- 左手手臂（从左肩伸向杯子外侧，放在杯身背后） -->
- <g class="snack" data-hand="snack" fill="#faf9f2" stroke="#302c30">
-  <path d="M177 73Q189 74 195 79L192 87Q184 85 178 82Z"/>
+ <!-- 左手手臂（开放路径，肩部无缝融入白色外套） -->
+ <g class="snack" data-hand="snack" fill="#faf9f2" stroke="#302c30" stroke-width="2.1">
+  <path d="M174 73Q186 74 193 78L190 86Q183 84 176 82"/>
  </g>
  <!-- 绿马克杯 -->
  <g class="tv" data-gear="anime" stroke="#302c30">
@@ -83,25 +254,82 @@
   <rect x="235" y="34" width="82" height="56" rx="7" fill="#d19965"/>
   <rect x="241" y="39" width="61" height="46" rx="9" fill="#344641"/>
   <g clip-path="url(#room-glass)" stroke="none">
-   <path fill="#a9d4d5" d="M244 42h55v40h-55z"/>
-   <path fill="#6e9997" d="M242 68l17-14 10 9 11-13 22 17v16h-60Z"/>
-   <path fill="#436c61" d="M241 66l10-6 26 9 25-12v26h-61Z"/>
-   <path fill="#ead1a3" d="M242 71h60v2h-60Z"/>
-   <g class="cart">
-    <rect x="244" y="62" width="37" height="9" rx="2" fill="#fcf2d1"/>
-    <path stroke="#46656b" stroke-width="4" stroke-dasharray="5 2" d="M246 65h34"/>
-    <path stroke="#d15d41" d="M244 69h37"/>
+   <!-- 番剧 · 白天：《物语系列》黑羽川铁道大色块无五官剪影风（铁道暗底 + 雪白粉内猫耳 + 蓬松白卷发 + 蓝衬衫） -->
+   <g class="day-only">
+    <!-- 暗灰铁道背景与极简横向铁轨 -->
+    <rect x="244" y="42" width="55" height="40" fill="#292e34"/>
+    <path d="M244 46h55M244 50h55" stroke="#48505a" stroke-width="1"/>
+    <path d="M248 45v6m8-6v6m30-6v6m8-6v6" stroke="#3a4149" stroke-width="1.4"/>
+    <rect x="244" y="61" width="55" height="9" fill="#1e2227" opacity=".68"/>
+    <!-- 天蓝开领短袖衬衫 + 白色内搭大色块 -->
+    <path d="M261 71q10.5-3 21 0l3 11h-27Z" fill="#77b7dc"/>
+    <path d="M266.8 70.5h9.4l-1.4 11.5h-6.6Z" fill="#faf9f6"/>
+    <path d="M267.5 70q4 6.5 8 0Z" fill="#fbeae0"/>
+    <path d="M269.6 73.2q1.9 1.6 3.8 0q-1.9 2.4-3.8 0Z" fill="#de828b" opacity=".55"/>
+    <path d="M265.2 70.2l2.1 5.8l-3.9-2Zm12.6 0l-2.1 5.8l3.9-2Z" fill="#9bd0ee"/>
+    <!-- 雪白蓬松外翘波浪长发剪影 -->
+    <path d="M259 55c-4 3-6 8-11 9c3 2 6 2 8 .5c-2 3-1 7 2 8.5c.8-2 2-3 3.2-3.5l2 5.5c1-2.5 2-4.5 2.5-5.5h11.6c.5 1 1.5 3 2.5 5.5l2-5.5c1.2.5 2.4 1.5 3.2 3.5c3-1.5 4-5.5 2-8.5c2 1.5 5 1.5 8-.5c-5-1-7-6-11-9Z" fill="#f7f9fd"/>
+    <!-- 标志性大尖雪白猫耳 + 樱粉耳内大色块 -->
+    <path d="M260.2 56l-4.7-12.6l10.6 7.5Z" fill="#fbfcfe"/>
+    <path d="M260.6 54.4l-3.1-8.5l7.2 5.1Z" fill="#f2c4ce"/>
+    <path d="M282.8 56l4.7-12.6l-10.6 7.5Z" fill="#fbfcfe"/>
+    <path d="M282.4 54.4l3.1-8.5l-7.2 5.1Z" fill="#f2c4ce"/>
+    <!-- 纯净无五官小脸轮廓 + 左颊淡淡标志绯红印记 -->
+    <path d="M262.8 58q0 10.5 8.7 13.2q8.7-2.7 8.7-13.2q0-7-8.7-7q-8.7 0-8.7 7Z" fill="#fff2e8"/>
+    <ellipse cx="265.6" cy="65.6" rx="1.6" ry="2.6" transform="rotate(-26 265.6 65.6)" fill="#de828b" opacity=".52"/>
+    <!-- 雪白斜分刘海大色块 -->
+    <path d="M260.2 59.2q2-10.2 11.3-10.2q9.3 0 11.3 10.2q-1.8-3.4-4-4.2q-3.2 4-9.2 4q-3.6 0-6-2.2q-1.4 1.8-3.4 2.4Z" fill="#fbfcfe"/>
+    <path d="M266.2 50.8q-2 4.2-1.8 7.5" fill="none" stroke="#d5dbe5" stroke-width="1" stroke-linecap="round"/>
+    <!-- 偶尔闪过物语经典「白コマ」 -->
+    <g class="mono-cut">
+     <rect x="244" y="42" width="55" height="40" fill="#faf7ee"/>
+     <rect x="268" y="55" width="7" height="12" rx="1" fill="none" stroke="#23292d" stroke-width="1.2"/>
+     <path d="M268 61h7M271.5 52v3" stroke="#23292d" stroke-width="1.2"/>
+    </g>
    </g>
-   <path d="M246 57q0-12 7-12h11" fill="none" stroke="#fff" opacity=".6" stroke-width="2.8"/>
+   <!-- 番剧 · 黑夜：物语系列第12话星空约会（夏季大三角 + 战场原与历仰望剪影 + 经典赤コマ） -->
+   <g class="evening">
+    <rect x="244" y="42" width="55" height="40" fill="#1b2b44"/>
+    <ellipse cx="272" cy="54" rx="28" ry="15" fill="#2b456b" opacity=".55"/>
+    <path d="M258 51L277 48L271 61Z" fill="none" stroke="#fff3c4" stroke-width=".65" opacity=".42"/>
+    <g class="star-twinkle" fill="#fff6d6">
+     <circle cx="258" cy="51" r="1.4"/>
+     <circle cx="277" cy="48" r="1.5"/>
+     <circle cx="271" cy="61" r="1.2"/>
+     <circle cx="250" cy="46" r=".7" opacity=".75"/>
+     <circle cx="266" cy="45" r=".6" opacity=".65"/>
+     <circle cx="288" cy="51" r=".8" opacity=".8"/>
+     <circle cx="293" cy="59" r=".65" opacity=".7"/>
+     <circle cx="253" cy="61" r=".7" opacity=".6"/>
+     <circle cx="284" cy="60" r=".65" opacity=".65"/>
+    </g>
+    <path d="M242 75Q270 69 301 74V84H242Z" fill="#233b37"/>
+    <g fill="#121e26">
+     <circle cx="265.5" cy="68.5" r="2.7"/>
+     <path d="M263.2 68.5Q261 73 260 78H269Q268.5 72.5 267 70.5Z"/>
+     <circle cx="274" cy="67.5" r="2.7"/>
+     <path d="M273.6 64.8Q274.2 61.5 276.6 62.6" fill="none" stroke="#121e26" stroke-width="1.1" stroke-linecap="round"/>
+     <path d="M270.5 78Q271 71.5 274 70.3Q277.5 71 278.5 78Z"/>
+    </g>
+    <g class="mono-cut">
+     <rect x="244" y="42" width="55" height="40" fill="#a83834"/>
+     <rect x="268.5" y="55" width="6" height="12" rx="1" fill="none" stroke="#fff6ea" stroke-width="1.1"/>
+     <path d="M267 59h9M271.5 53v15" stroke="#fff6ea" stroke-width="1.1"/>
+    </g>
+   </g>
+   <!-- 显像管玻璃反光 -->
+   <path d="M246 57q0-12 7-12h11" fill="none" stroke="#fff" opacity=".48" stroke-width="2.4"/>
   </g>
   <circle cx="309" cy="47" r="4" fill="#e7daba"/><path d="M309 47l2-3"/>
   <circle cx="309" cy="59" r="4" fill="#e7daba"/><path d="M309 59l-2-2m-1 12h6m-6 4h6m-6 4h6"/>
-  <circle cx="309" cy="83" r="1.5" fill="#effda6" stroke="none"/>
-  <!-- 书与盆栽 -->
+  <circle cx="309" cy="83" r="1.5" fill="#9bc98d" stroke="none"/>
+  <circle class="evening" cx="309" cy="83" r="2.4" fill="#effda6" fill-opacity=".85" stroke="none"/>
+  <!-- 书与盆栽（白天开小黄花，夜间亮暖星小摆件） -->
   <path d="M344 56h45v5h-45Z" fill="#d8ae7d"/>
   <path d="M349 56V35h6v21m1 0V31h6v25" fill="#f4dfb3"/>
   <path d="M363 36l5-1 5 20-5 1Z" fill="#d98567"/>
   <path d="M380 47q-16-13-5-14 6 0 6 12 5-17 11-10 3 6-12 12Z" fill="#679673"/>
+  <path class="evening" d="M352 27l1 2.2l2.3.3l-1.7 1.5l.4 2.2l-2-1.1l-2 1.1l.4-2.2l-1.7-1.5l2.3-.3Z" fill="#ffeca8" stroke="none"/>
   <path d="M373 44h15l-3 12h-9Z" fill="#fff2d1"/>
  </g>
  <!-- 游戏机、卡带、耳机和像素屏幕 -->
@@ -125,21 +353,45 @@
   <path d="M242 115V89h120v26m-124-26h129v6H238Z" fill="#c99668"/>
   <path d="M284 89v-8h12v8m-21 0h30" fill="#51626a" stroke-width="3"/>
   <rect x="233" y="26" width="114" height="57" rx="4" fill="#394852"/>
-  <rect x="238" y="31" width="104" height="46" fill="#405577" stroke="none"/>
-  <path d="M238 70h23v-6h20v6h30V59h31v18H238Z" stroke="none" fill="#70b2a3"/>
-  <path d="M238 70h23v-6h20v6h30V59h31" stroke="#d6ee9b" stroke-width="3" fill="none"/>
+  <!-- 游戏 · 白天：晴空草地 World 1-1（天蓝背景、像素白云、小太阳、鲜绿草地） -->
+  <g class="day-only" stroke="none">
+   <rect x="238" y="31" width="104" height="46" fill="#77b6d4"/>
+   <path d="M248 41h14v-3h-4v-3h-6v3h-4Zm58-2h16v-3h-5v-3h-6v3h-5Z" fill="#f7fbfc" opacity=".9"/>
+   <rect x="323" y="34" width="7" height="7" fill="#ffe694"/>
+   <path d="M238 70h23v-6h20v6h30V59h31v18H238Z" fill="#6ab083"/>
+   <path d="M238 70h23v-6h20v6h30V59h31" stroke="#c8ec8a" stroke-width="3" fill="none"/>
+   <rect x="292" y="45" width="6" height="6" fill="#ffce5c"/>
+   <rect x="294" y="47" width="2" height="2" fill="#fff8d6"/>
+   <rect x="244" y="36" width="4" height="4" fill="#ef7e6e"/>
+   <rect x="250" y="36" width="4" height="4" fill="#ef7e6e"/>
+  </g>
+  <!-- 游戏 · 黑夜：深夜星空关（靛蓝夜空、像素弯月、星点、霓虹荧光草地） -->
+  <g class="evening" stroke="none">
+   <rect x="238" y="31" width="104" height="46" fill="#2d3f5e"/>
+   <path d="M238 70h23v-6h20v6h30V59h31v18H238Z" fill="#4f8e88"/>
+   <path d="M238 70h23v-6h20v6h30V59h31" stroke="#9df5dc" stroke-width="3" fill="none"/>
+   <path fill="#ffe099" d="M308 43h-4v-6h4v-3h5v3h4v6h-4v4h-5ZM243 35h4v3h3v-3h4v5l-6 5-5-5Z"/>
+   <path fill="#fff3c2" d="M326 35h5v2h-3v5h3v2h-5v-2h-2v-5h2Z"/>
+   <rect x="262" y="37" width="2" height="2" fill="#e6f7ff"/>
+   <rect x="292" y="35" width="2" height="2" fill="#e6f7ff"/>
+  </g>
   <g class="pixel" stroke="none">
    <path d="M274 61V51h3v-4h3v4h5v-4h3v14Z" fill="#fff6cc"/>
    <path d="M278 54h2v3h-2Zm6 0h2v3h-2Z" fill="#405577"/>
   </g>
-  <path fill="#ffe099" stroke="none" d="M308 43h-4v-6h4v-3h5v3h4v6h-4v4h-5ZM243 35h4v3h3v-3h4v5l-6 5-5-5Z"/>
   <rect x="352" y="46" width="28" height="43" rx="3" fill="#46505c"/>
-  <circle cx="366" cy="58" r="7" fill="#354250" stroke="#91dbd3"/><circle cx="366" cy="76" r="7" fill="#354250" stroke="#ecb794"/>
+  <circle cx="366" cy="58" r="7" fill="#354250" stroke="#7d909c"/><circle cx="366" cy="76" r="7" fill="#354250" stroke="#7d909c"/>
   <path d="M255 113v-12h49v12Z" fill="#dddaca"/>
   <path d="M267 106h21"/><circle cx="298" cy="107" r="2" fill="#58c38a" stroke="none"/>
   <path d="M316 113V99h7v14m1 0V98h7v15" fill="#eca36c"/>
   <path d="M332 100l6-1 4 14-6 1Z" fill="#90c8cf"/>
-  <g class="evening" fill="none" stroke="#8ef6ea"><path d="M241 94h123"/><circle cx="366" cy="58" r="7"/><circle cx="366" cy="76" r="7"/></g>
+  <!-- 黑夜开启桌边青色灯带 + 机箱青橙双色 RGB 环 + 主机绿光 -->
+  <g class="evening" fill="none">
+   <path d="M241 94h123" stroke="#8ef6ea" stroke-width="2"/>
+   <circle cx="366" cy="58" r="7" stroke="#91dbd3" stroke-width="2"/>
+   <circle cx="366" cy="76" r="7" stroke="#ecb794" stroke-width="2"/>
+   <circle cx="298" cy="107" r="3.4" fill="#6bf0a8" opacity=".45" stroke="none"/>
+  </g>
   <g id="room-fan" fill="#a6bcc8" stroke="none">
    <path d="M366 58q-6-2-2-5 3 0 2 5 2-6 5-2 0 3-5 2 6 2 2 5-3 0-2-5-2 6-5 2 0-3 5-2Z"/>
    <circle cx="366" cy="58" r="1.6" fill="#fff3ce"/>
@@ -155,13 +407,57 @@
   <path d="M232 18h132v83H232Z" fill="#ffebc6"/>
   <path d="M227 16h142v5H227Zm0 82h142v5H227Z" fill="#58635e"/>
   <path d="M238 27h120v65H238Z" fill="#263d50"/>
-  <path d="M239 34h118v50H239Z" fill="#e6aa81" stroke="none"/>
-  <path fill="#b5705a" stroke="none" d="M239 67l19-16 12 10 11-4 13 19 32-30 31 25v13H239Z"/>
-  <path d="M239 70l23-6 24 14h25l46-19v25H239Z" fill="#425666" stroke="none"/>
-  <path d="M295 76l2-25h6l3 25Z" fill="#ffecd1"/><path d="M293 52l7-7 7 7Z" fill="#c65c47"/>
-  <path d="M299 56h3m-3 11h4" stroke="#8e5d46"/>
-  <path d="M300 56l-58-15v17Z" stroke="none" fill="#fff7ce" opacity=".55"/>
-  <path d="M351 39l32 28v6l-32 9Z" stroke="none" fill="#fff7ce" opacity=".43"/>
+  <g clip-path="url(#movie-frame)" stroke="none">
+   <!-- 电影 · 白天：《肖申克的救赎》片尾芝华塔尼欧阳光太平洋海滩重逢 -->
+   <g class="day-only">
+    <rect x="239" y="34" width="118" height="50" fill="#85c4dc"/>
+    <circle cx="262" cy="44" r="5" fill="#fff8d6"/>
+    <!-- 晴空细云 -->
+    <path d="M308 44h18a3.5 3.5 0 0 0 0-5.5a5 5 0 0 0-9-1a3.5 3.5 0 0 0-9 6.5Z" fill="#fffef8" opacity=".82"/>
+    <!-- 蔚蓝太平洋海面与白浪 -->
+    <rect x="239" y="55" width="118" height="16" fill="#4b94b4"/>
+    <path d="M244 60h18m22 3h24m16-3h22" stroke="#dff4fa" stroke-width="1.1" stroke-linecap="round" opacity=".68"/>
+    <!-- 金色弧形海滩与浪沫 -->
+    <path d="M239 67q34-2 66 5q28 5 52 1v11H239Z" fill="#ebd1a0"/>
+    <path d="M239 67q34-2 66 5q28 5 52 1" fill="none" stroke="#fff8e8" stroke-width="1.8" opacity=".82"/>
+    <!-- 沙滩上翻修中的小木船 -->
+    <path d="M256 75l4 5h22l4-5Z" fill="#faf4e6" stroke="#8b6f54" stroke-width="1"/>
+    <path d="M261 75h20" stroke="#c86b52" stroke-width="1.2"/>
+    <!-- 沙滩尽头重逢的安迪与瑞德小剪影 -->
+    <g fill="#425866">
+     <circle cx="315" cy="68.5" r="2.1"/><path d="M312.8 71h4.4l-.6 7.5h-3.2Z"/>
+     <circle cx="324" cy="68.5" r="2.1"/><path d="M321.8 71h4.4l-.6 7.5h-3.2Z"/>
+    </g>
+   </g>
+   <!-- 电影 · 黑夜：《肖申克的救赎》暴雨中张开双臂仰望自由 -->
+   <g class="evening">
+    <rect x="239" y="34" width="118" height="50" fill="#233749"/>
+    <rect x="239" y="34" width="118" height="50" fill="url(#rain-glow)"/>
+    <path d="M239 34h118v15q-24 5-46-2q-28-7-48 2q-14 4-24-2Z" fill="#182836" opacity=".88"/>
+    <g class="storm-flash">
+     <rect x="239" y="34" width="118" height="50" fill="#d8eeff" opacity=".24"/>
+     <path d="M329 34l-5 9h4l-6 10" fill="none" stroke="#eef8ff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    </g>
+    <path d="M239 74V62h22v12m82 0V60h14v14" fill="#182734"/>
+    <path d="M246 62v-8h7v8m-9-8h11l-5.5-4Z" fill="#182734"/>
+    <path d="M239 74q28-4 59-1q31 3 59-2v13H239Z" fill="#1a2c3b"/>
+    <path d="M254 78h14m19 2h22m19-2h16" stroke="#8fb2c7" stroke-width=".8" stroke-linecap="round" opacity=".42"/>
+    <ellipse cx="255" cy="72" rx="4.5" ry="3.5" fill="#111d27"/>
+    <g fill="#0f1c27">
+     <ellipse cx="298" cy="55.5" rx="3" ry="3.4" transform="rotate(-12 298 55.5)"/>
+     <path d="M293.5 60.5Q288 57.5 282.5 50.5Q281.2 49.4 282.8 48.5Q284.2 48.2 285.8 50Q290.5 55.5 295 58.8H301Q305.5 55.5 310.2 50Q311.8 48.2 313.2 48.5Q314.8 49.4 313.5 50.5Q308 57.5 302.5 60.5L301.4 72.5L305.8 77.5H290.2L294.6 72.5Z"/>
+    </g>
+    <!-- 三层错速无缝流动的细密暴雨丝（stroke-dashoffset 连续滚动，彻底消除跳闪重复感） -->
+    <g fill="none" stroke="#d9edf7" stroke-linecap="round">
+     <path class="rain-a" stroke-width=".55" opacity=".46" stroke-dasharray="5 19" d="M254 28l-18 62M276 28l-18 62M298 28l-18 62M320 28l-18 62M342 28l-18 62M364 28l-18 62"/>
+     <path class="rain-b" stroke-width=".48" opacity=".34" stroke-dasharray="4 23" d="M262 28l-18 62M286 28l-18 62M310 28l-18 62M334 28l-18 62M358 28l-18 62"/>
+     <path class="rain-c" stroke-width=".62" opacity=".52" stroke-dasharray="6 25" d="M269 28l-18 62M293 28l-18 62M317 28l-18 62M341 28l-18 62M369 28l-18 62"/>
+    </g>
+   </g>
+  </g>
+  <!-- 放映机投向银幕的半透明暖光柱（白天清淡，黑夜更明亮） -->
+  <path class="day-only" d="M351 39l32 28v6l-32 9Z" stroke="none" fill="#fff7ce" fill-opacity=".22"/>
+  <path class="evening" d="M351 39l32 28v6l-32 9Z" stroke="none" fill="#fff7ce" fill-opacity=".4"/>
   <path d="M379 115V85h38v30m-41-30h44v5h-44Z" fill="#b78a65"/>
   <path d="M382 65l-10-5v18l10-4" fill="#475654"/>
   <rect x="381" y="61" width="34" height="23" rx="4" fill="#778984"/>
@@ -192,11 +488,17 @@
   <rect x="240" y="31" width="98" height="72" rx="2" fill="#8b6244"/>
   <!-- 两道层板 -->
   <path d="M240 55h98v4h-98Zm0 24h98v4h-98Z" fill="#c99668"/>
-  <!-- 书柜顶小盆栽与横躺漫画 -->
+  <!-- 书柜顶：白天小盆栽开花，黑夜亮起一盏暖黄夹子阅读小灯 -->
   <path d="M246 25v-6h26v6Z" fill="#f3dcb2"/>
   <path d="M250 19v-5h20v5Z" fill="#7fb49b"/>
   <path d="M324 19q-12-10-4-11 5 0 5 10 4-13 9-8 2 5-10 9Z" fill="#679673"/>
   <path d="M318 17h13l-2 8h-9Z" fill="#fff2d1"/>
+  <!-- 夜间书柜顶暖黄夹子阅读灯 + 垂落光锥 -->
+  <g class="evening">
+   <path d="M289 25v-7q0-4 6-4h4" fill="none" stroke="#53625e" stroke-width="1.8"/>
+   <path d="M294 14h10l2 5h-14Z" fill="#f7dca0" stroke="#3e504d" stroke-width="1.4"/>
+   <path d="M292 19h14l16 36h-46Z" fill="#ffe49e" opacity=".18" stroke="none"/>
+  </g>
   <!-- 顶层单行本（错落书脊 + 斜靠两本） -->
   <path d="M243 55V36h6v19m1 0V34h7v21m1 0V37h6v18m1 0V35h6v20" fill="#f4dfb3"/>
   <path d="M250 55V34h7v21" fill="#e18c67"/>
@@ -222,21 +524,48 @@
   <path d="M292 103V86h7v17m1 0V85h6v18m1 0V87h7v16m1 0V85h7v18m1 0V86h6v17" fill="#f1dcb2"/>
   <path d="M299 103V85h6v18" fill="#8fb7c8"/>
   <path d="M315 103V85h7v18" fill="#d88565"/>
-  <!-- 墙面三格漫画分镜挂画 -->
+  <!-- 墙面三格漫画分镜挂画（白天晴空太阳篇 / 黑夜星月夜读篇） -->
   <rect x="360" y="25" width="54" height="40" rx="3" fill="#fffaf0"/>
-  <rect x="364" y="29" width="21" height="15" fill="#d5eadc" stroke-width="1.2"/>
-  <rect x="389" y="29" width="21" height="15" fill="#f7dec0" stroke-width="1.2"/>
-  <rect x="364" y="47" width="46" height="14" fill="#e8f0f2" stroke-width="1.2"/>
-  <circle cx="374" cy="36" r="3.5" fill="#6b9a84" stroke="none"/>
-  <path d="M393 39l5-6 4 4 4-3v5Z" fill="#c97b5b" stroke="none"/>
-  <path d="M370 54h16m6 0h10" stroke="#7d8f86" stroke-width="1.5"/>
-  <!-- 右侧矮木边桌 + 翻开的漫画书（带轻翻书页动画） -->
+  <g class="day-only">
+   <rect x="364" y="29" width="21" height="15" fill="#d5eadc" stroke-width="1.2"/>
+   <rect x="389" y="29" width="21" height="15" fill="#f7dec0" stroke-width="1.2"/>
+   <rect x="364" y="47" width="46" height="14" fill="#e8f0f2" stroke-width="1.2"/>
+   <circle cx="374" cy="36" r="3.5" fill="#f2bd6b" stroke="none"/>
+   <path d="M393 39l5-6 4 4 4-3v5Z" fill="#77a38c" stroke="none"/>
+   <path d="M370 54h16m6 0h10" stroke="#7d8f86" stroke-width="1.5"/>
+  </g>
+  <g class="evening">
+   <rect x="364" y="29" width="21" height="15" fill="#2a3d54" stroke-width="1.2"/>
+   <rect x="389" y="29" width="21" height="15" fill="#27364a" stroke-width="1.2"/>
+   <rect x="364" y="47" width="46" height="14" fill="#32424d" stroke-width="1.2"/>
+   <path d="M375 33a3.6 3.6 0 1 0 3 5.4a2.8 2.8 0 1 1-3-5.4Z" fill="#ffeca6" stroke="none"/>
+   <circle cx="369" cy="34" r=".9" fill="#fff5cc" stroke="none"/>
+   <path d="M392 41l5-5 4 3 5-4v6Z" fill="#4f6c82" stroke="none"/>
+   <circle cx="395" cy="33" r=".9" fill="#ffeca6" stroke="none"/>
+   <circle cx="404" cy="34" r=".8" fill="#ffeca6" stroke="none"/>
+   <path d="M370 54h14m8 0h10" stroke="#b9ccc0" stroke-width="1.5"/>
+  </g>
+  <!-- 右侧矮木边桌：三本漫画堆（垂落微摆红书签）+ 复古圆顶小蘑菇台灯（夜间点亮暖光）+ 深夜热茶 -->
   <path d="M364 115V89h46v26m-50-26h54v5h-54Z" fill="#b78a65"/>
-  <rect x="366" y="82" width="22" height="7" rx="1" fill="#e7c998"/>
-  <rect x="368" y="76" width="20" height="6" rx="1" fill="#80af9a"/>
-  <!-- 桌上的翻开漫画书与轻翻书页 -->
-  <path d="M391 88q9-4 18 0q9-4 16 0v2h-34Z" fill="#fff6de"/>
-  <path class="comic-page" d="M409 88q-2-10-13-12q4 6 1 12Z" fill="#fffcf0" stroke-width="1.4"/>
+  <rect x="366" y="83" width="24" height="6" rx="1" fill="#e7c998"/>
+  <rect x="368" y="77" width="21" height="6" rx="1" fill="#80af9a"/>
+  <rect x="367" y="72" width="19" height="5" rx="1" fill="#e08d69"/>
+  <!-- 从书堆间自然垂下微微摇曳的红丝带书签 -->
+  <path class="ribbon-sway" d="M385 80q2 6 0 11l-2.2-1.6l-1.8 1.8q1-5 .5-11Z" fill="#cf6352" stroke="#3e504d" stroke-width="1"/>
+  <!-- 复古圆顶绿罩黄铜小蘑菇台灯 -->
+  <path d="M402 89v-10m-5 10h10" stroke="#9e7448" stroke-width="2"/>
+  <path class="day-only" d="M393 79q0-9 9-9q9 0 9 9Z" fill="#73a488"/>
+  <g class="evening">
+   <path d="M393 79q0-9 9-9q9 0 9 9Z" fill="#ffebae"/>
+   <path d="M394 79h16l5 10h-26Z" fill="#ffe294" fill-opacity=".28" stroke="none"/>
+  </g>
+  <path d="M393 79q0-9 9-9q9 0 9 9Z" fill="none"/>
+  <!-- 深夜书堆顶的一杯热茶与袅袅暖雾 -->
+  <g class="evening">
+   <path d="M372 72h9l-1-8h-7Z" fill="#efe2c4" stroke-width="1.25"/>
+   <path d="M381 66q3.5 0 2.5 3.5q-.8 1.5-2.5 1" fill="none" stroke-width="1.15"/>
+   <path class="tea-steam" d="M375 61q-1-2.8 1-4.8m3 4.8q-1-2.8 1-4.8" fill="none" stroke="#fff4d6" stroke-width="1.05"/>
+  </g>
   <!-- 夜间书角柔和暖光 -->
   <g class="evening" stroke="none">
    <ellipse cx="290" cy="48" rx="68" ry="42" fill="url(#room-warm)" opacity=".75"/>
@@ -244,7 +573,7 @@
   </g>
  </g>
  <!-- 凯尔希右手自然垂放，左手从右侧握住杯子/杯把 -->
- <g class="snack" data-hand="snack" fill="#faf9f2" stroke="#302c30">
+ <g class="snack" data-hand="snack" fill="#faf9f2" stroke="#302c30" stroke-width="2.1">
   <!-- 右手（画面左侧，搭在沙发扶手与腿旁） -->
   <path d="M150 76Q143 80 144 88L156 89L155 79"/>
   <path d="M142 90C141 82 157 81 157 89Q157 94 149 94Q143 94 142 90Z"/>
