@@ -38,7 +38,7 @@ $meaTurnMode = $this->is('post')
 <style>@view-transition {navigation:auto}</style>
 <?php endif; ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/turn/style.css?v=6'); ?>">
-<script data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=6'); ?>"></script>
+<script data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=7'); ?>"></script>
 <?php if ($this->is('post')): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/style.css?v=3'); ?>">
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/notes.css'); ?>">

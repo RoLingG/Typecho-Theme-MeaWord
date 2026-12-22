@@ -106,7 +106,6 @@ html.dark #mea-scene[data-type=game] .b-game-night { opacity:1; }
 #mea-scene [data-gear], #mea-scene .snack, #mea-scene [data-hand] { transition:none; }
 #mea-scene .reel { transform-box:fill-box; transform-origin:center; animation:mea-reel 6s linear infinite; }
 #mea-scene .star-twinkle { animation:mea-twinkle 4.2s ease-in-out infinite alternate; }
-#mea-scene .cloud-drift { animation:mea-cloud 12s ease-in-out infinite alternate; }
 #mea-scene .mono-cut { opacity:0; animation:mea-monocut 8.5s steps(1) infinite; }
 #mea-scene .rain-a { animation:mea-rain-a .68s linear infinite; }
 #mea-scene .rain-b { animation:mea-rain-b .91s linear infinite; }
@@ -120,7 +119,6 @@ html.dark #mea-scene[data-type=game] .b-game-night { opacity:1; }
 #mea-scene .eyes { animation:mea-blink 6s infinite; }
 @keyframes mea-reel { to { transform:rotate(360deg) } }
 @keyframes mea-twinkle { from { opacity:.7 } to { opacity:1 } }
-@keyframes mea-cloud { from { transform:translateX(-4px) } to { transform:translateX(14px) } }
 @keyframes mea-monocut { 0%,88%,93%,100% { opacity:0 } 89%,92% { opacity:1 } }
 @keyframes mea-rain-a { from { stroke-dashoffset:24 } to { stroke-dashoffset:0 } }
 @keyframes mea-rain-b { from { stroke-dashoffset:27 } to { stroke-dashoffset:0 } }

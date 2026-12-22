@@ -195,6 +195,14 @@
    next()
  }
 
+ function paperOrigin(box){
+   const rect=box.getBoundingClientRect()
+   const visTop=Math.max(0,-rect.top)
+   const visH=Math.min(rect.height-visTop,innerHeight)
+   const y=Math.max(120,Math.min(Math.max(120,Math.round(rect.height-80)),Math.round(visTop+Math.max(visH,220)*0.42)))
+   return `50% ${y}px`
+ }
+
  function runUnfold(){
    const box=paperBox()
    if(!box || reduced.matches){
@@ -206,7 +214,7 @@
    const scene=document.querySelector('#mea-scene')
    box.style.transition='none'
    box.style.opacity='0'
-   box.style.transformOrigin='50% 240px'
+   box.style.transformOrigin=paperOrigin(box)
    box.style.transform='scale(.95)'
    paperOverlay.classList.add('active')
    runSequence(runId,showFrame,[[5,48],[4,66],[3,80],[2,76],[1,78]],()=>{
@@ -257,7 +265,7 @@
    root.dataset.meaPaper='crumple'
    const showFrame=mountOverlay(box)
 
-   box.style.transformOrigin='50% 240px'
+   box.style.transformOrigin=paperOrigin(box)
    box.style.transition='transform 70ms ease-in, opacity 60ms ease-in'
    box.style.transform='scale(.93)'
    box.style.opacity='0'
