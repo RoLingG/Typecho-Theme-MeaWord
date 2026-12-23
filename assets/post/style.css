@@ -203,6 +203,75 @@ html .scrollToTopBtn,html .scrollToTopBtn:hover {
 html .scrollToTopBtn.showBtn {pointer-events:auto}
 .dark .scrollToTopBtn i{color:white;mix-blend-mode:difference}
 html .scrollToTopBtn:hover{box-shadow:0 0 0 2px var(--bs-main)}
+html .scrollToTopBtn.mea-kal-top,
+html .scrollToTopBtn.mea-kal-top:hover {
+ --kal-unfill:#faf9f2;
+ --kal-ink-dim:#7c8d82;
+ --kal-vest-dim:#e7ede4;
+ --kal-eye-dim:#dce5d3;
+ --kal-choker-dim:#8a968e;
+ --kal-vest-fill:#7cb387;
+ --kal-rope:#6d8576;
+ --kal-metal:#d7e2d9;
+ --kal-steam-stroke:#6fa07c;
+ --kal-shadow:rgba(24,52,36,.14);
+ right:26px;bottom:24px;width:112px;height:118px;
+ padding:0;margin:0;border:0;border-radius:16px;
+ background:transparent;box-shadow:none;
+ cursor:pointer;touch-action:none;user-select:none;overflow:visible;
+ opacity:0;transform:translateY(20px);pointer-events:none;
+ transition:opacity .28s ease,transform .34s cubic-bezier(.22,1.25,.36,1)
+}
+html.dark .scrollToTopBtn.mea-kal-top,
+html.dark .scrollToTopBtn.mea-kal-top:hover {
+ --kal-unfill:#242a27;
+ --kal-ink-dim:#7f9487;
+ --kal-vest-dim:#2e3732;
+ --kal-eye-dim:#3d4b42;
+ --kal-choker-dim:#55615a;
+ --kal-vest-fill:#6da378;
+ --kal-rope:#89a092;
+ --kal-metal:#44534a;
+ --kal-steam-stroke:#9fd1ac;
+ --kal-shadow:rgba(0,0,0,.42);
+ background:transparent;box-shadow:none
+}
+html .scrollToTopBtn.mea-kal-top.showBtn {opacity:1;transform:translateY(0);pointer-events:auto}
+html .scrollToTopBtn.mea-kal-top:focus-visible {outline:2px solid var(--bs-main);outline-offset:4px}
+html .scrollToTopBtn.mea-kal-top.is-dragging {cursor:grabbing}
+.mea-kal-top .kal-svg {display:block;width:112px;height:118px;overflow:visible;shape-rendering:geometricPrecision}
+.mea-kal-top .kal-eye-iris {animation:kal-blink 6s infinite}
+.mea-kal-top .kal-eyes-effort {opacity:0}
+.mea-kal-top:is(.is-pulling,.is-dragging) .kal-eyes-calm {opacity:0}
+.mea-kal-top:is(.is-pulling,.is-dragging) .kal-eye-iris {animation:none}
+.mea-kal-top:is(.is-pulling,.is-dragging) .kal-eyes-effort {opacity:1}
+@keyframes kal-blink {0%,94%,98%,100%{opacity:1}96%{opacity:0}}
+.mea-kal-top .kal-steam {opacity:0;transform-origin:28px 24px}
+.mea-kal-top.is-launching .kal-steam {animation:kal-steam-puff .56s ease-out both}
+@keyframes kal-steam-puff {0%{opacity:0;transform:translate(0,10px) scale(.45)}28%{opacity:.94;transform:translate(-2px,-2px) scale(1)}100%{opacity:0;transform:translate(-6px,-20px) scale(1.24)}}
+.mea-kal-top .kal-body {transform-origin:68px 108px;transition:transform .24s cubic-bezier(.22,1.35,.36,1)}
+.mea-kal-top .kal-ground {transform-origin:68px 109px;transition:transform .24s ease,opacity .24s ease}
+.mea-kal-top.is-dragging .kal-body {transition:none}
+.mea-kal-top.is-pulling .kal-body {transform:translateY(3px) rotate(-3.5deg) scale(1.03,.96);transition:transform .16s ease-out}
+.mea-kal-top.is-pulling .kal-ground {transform:scaleX(1.08)}
+.mea-kal-top.is-launching .kal-body {animation:kal-body-spring .52s cubic-bezier(.22,1.32,.36,1)}
+.mea-kal-top.is-launching .kal-ground {animation:kal-ground-spring .52s cubic-bezier(.22,1.32,.36,1)}
+@keyframes kal-body-spring {0%{transform:translateY(3px) rotate(-3.5deg) scale(1.03,.96)}36%{transform:translateY(-10px) rotate(2deg) scale(.96,1.06)}68%{transform:translateY(2px) rotate(-1deg) scale(1.01,.99)}100%{transform:none}}
+@keyframes kal-ground-spring {0%{transform:scaleX(1.08);opacity:1}36%{transform:scaleX(.76);opacity:.5}100%{transform:scaleX(1);opacity:1}}
+@media(max-width:600px){
+ html .scrollToTopBtn.mea-kal-top,
+ html .scrollToTopBtn.mea-kal-top:hover {right:10px;bottom:max(12px,env(safe-area-inset-bottom));width:86px;height:91px}
+ .mea-kal-top .kal-svg {width:86px;height:91px}
+}
+@media(prefers-reduced-motion:reduce){
+ .mea-kal-top .kal-eye-iris,
+ .mea-kal-top.is-launching .kal-steam,
+ .mea-kal-top.is-launching .kal-body,
+ .mea-kal-top.is-launching .kal-ground {animation:none!important}
+ .mea-kal-top,
+ .mea-kal-top .kal-body,
+ .mea-kal-top .kal-ground {transition:none!important}
+}
 .reader-toc,.toc-open {position:fixed;z-index:120;color:var(--ink)}
 .reader-toc {font-size:14px;right:16px;top:128px;width:258px}
 .toc-paper,.toc-open {

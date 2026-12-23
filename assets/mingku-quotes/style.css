@@ -1,27 +1,381 @@
+/* 顶部颜文字条带（由 page-mingku 注入到 .nei_top 内） */
+.nei_top {
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.nei-kaomoji-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.km-nei-item {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: monospace, sans-serif;
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform;
+  transition: color 0.15s ease;
+  pointer-events: none;
+}
+
+.km-nei-item.hit {
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* 全屏舞台：标题落入标准 150px 绿带，卡片向上越位，两侧立绘稳停绿带下方 */
 .mk-fullscreen-wrap {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  min-height: calc(100vh - 160px);
-  padding: 0px 20px 160px;
+  flex: 1 0 auto;
+  min-height: 0;
+  margin-top: -138px;
+  padding: 6px 20px 64px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   box-sizing: border-box;
+  overflow-x: clip;
+  pointer-events: none;
 }
 
 .mk-stage {
+  position: relative;
+  z-index: 3;
   width: 100%;
   max-width: 760px;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.mk-stage > :not(.mk-char-actor) {
+  position: relative;
+  z-index: 2;
+}
+
+#mingku-quote,
+.mk-source-tag {
+  pointer-events: auto;
+}
+
+.mk-hero {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.mk-hero-title {
+  margin: 0;
+  font-size: clamp(1.65rem, 2.75vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(24, 58, 36, 0.16);
+}
+
+.mk-hero-title::after {
+  content: "";
+  display: block;
+  width: min(230px, 58vw);
+  height: 3px;
+  margin: 0.45rem auto 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.mk-hero-sub {
+  margin: 0.42rem 0 0;
+  font-size: 0.88rem;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(24, 58, 36, 0.12);
+}
+
+html.dark .mk-hero-title {
+  color: #f4f7f5;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+html.dark .mk-hero-title::after {
+  background: rgba(164, 212, 174, 0.72);
+}
+html.dark .mk-hero-sub {
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.mk-source-tag {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+  text-align: right;
+  width: 100%;
+  max-width: 680px;
+  padding-right: 0.5rem;
+}
+
+.mk-source-tag a {
+  color: #52a468;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.mk-source-tag a:hover {
+  color: #00aeec;
+  text-decoration: underline;
+}
+
+html.dark .mk-source-tag { color: #64748b; }
+
+/* ===== 两侧活起来的立绘舞台（单张 PNG 零抠图木偶动效 + 情绪小气泡） ===== */
+.mk-char-wrap {
+  display: contents;
+}
+
+.mk-char-actor {
+  position: absolute;
+  top: 158px;
+  z-index: 1;
+  width: clamp(210px, calc((100vw - 780px) / 2), 318px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: flex-end;
   justify-content: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transform: translateY(14px) scale(0.95);
+  transition:
+    opacity 0.42s ease-out,
+    transform 0.42s cubic-bezier(0.22, 1.25, 0.36, 1);
+}
+.mk-char-actor-left { right: calc(100% + clamp(4px, 1.4vw, 24px)); }
+.mk-char-actor-right { left: calc(100% + clamp(4px, 1.4vw, 24px)); }
+
+.mk-char-actor.is-ready {
+  opacity: 1;
+  transform: translateY(10px) scale(0.93);
+}
+.mk-char-actor.is-ready.is-speaking {
+  transform: translateY(0) scale(1.02);
+}
+
+.mk-char-breathe {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 94%;
+  opacity: 0.28;
+  transition: opacity 0.38s ease;
+  animation: mk-idle-breathe 3.8s ease-in-out infinite;
+}
+html.dark .mk-char-breathe { opacity: 0.18; }
+.mk-char-actor.is-speaking .mk-char-breathe { opacity: 0.9; }
+html.dark .mk-char-actor.is-speaking .mk-char-breathe { opacity: 0.78; }
+.mk-char-actor-right .mk-char-breathe { animation-delay: -1.9s; }
+
+@keyframes mk-idle-breathe {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  50% { transform: translateY(-3px) scale(0.992, 1.015); }
+}
+
+.mk-char-puppet {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 94%;
+}
+
+.mk-char {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  user-select: none;
+  transition: filter 0.32s ease;
+}
+
+.mk-char-actor.is-speaking[data-expr="丧"] .mk-char {
+  filter: saturate(0.68) contrast(0.96);
+}
+
+.mk-char-shadow {
+  position: absolute;
+  bottom: 4%;
+  left: 50%;
+  width: 52%;
+  height: 16px;
+  transform: translateX(-50%) scale(0.85);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(24, 52, 36, 0.2) 0%, rgba(24, 52, 36, 0) 72%);
+  opacity: 0.3;
+  transition: transform 0.36s ease, opacity 0.36s ease;
+}
+.mk-char-actor.is-speaking .mk-char-shadow {
+  opacity: 0.8;
+  transform: translateX(-50%) scale(1.02);
+}
+html.dark .mk-char-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 72%);
+}
+
+.mk-char-bubble {
+  position: absolute;
+  top: 2%;
+  width: 68px;
+  height: 60px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.42) translateY(12px);
+  transition: opacity 0.22s ease, transform 0.34s cubic-bezier(0.22, 1.4, 0.36, 1);
+  filter: drop-shadow(0 6px 10px rgba(20, 38, 28, 0.14));
+}
+.mk-char-actor-left .mk-char-bubble { right: 4%; }
+.mk-char-actor-right .mk-char-bubble { left: 4%; }
+
+.mk-char-actor.is-speaking .mk-char-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  animation: mk-bubble-float 2.4s ease-in-out 0.34s infinite;
+}
+@keyframes mk-bubble-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(3deg); }
+}
+
+.mk-gloom-lines {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 56%;
+  height: 60px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.mk-char-actor.is-speaking[data-expr="丧"] .mk-gloom-lines {
+  opacity: 0.85;
+  animation: mk-gloom-drift 1.8s ease-in-out infinite;
+}
+@keyframes mk-gloom-drift {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* 8 种情绪木偶动画 */
+.mk-char-actor.anim-自嘲 .mk-char-puppet { animation: mk-act-zichao 0.72s cubic-bezier(0.22, 1.2, 0.36, 1); }
+.mk-char-actor.anim-丧   .mk-char-puppet { animation: mk-act-sang 0.95s ease-out forwards; }
+.mk-char-actor.anim-迷糊 .mk-char-puppet { animation: mk-act-mihu 0.85s ease-in-out; }
+.mk-char-actor.anim-打趣 .mk-char-puppet { animation: mk-act-daqu 0.78s cubic-bezier(0.24, 1.25, 0.36, 1); }
+.mk-char-actor.anim-嘲讽 .mk-char-puppet { animation: mk-act-chaofeng 0.68s ease-out; }
+.mk-char-actor.anim-说教 .mk-char-puppet { animation: mk-act-shuojiao 0.82s ease-in-out; }
+.mk-char-actor.anim-凶狠 .mk-char-puppet { animation: mk-act-xionghen 0.56s ease-in-out; }
+.mk-char-actor.anim-得意 .mk-char-puppet { animation: mk-act-deyi 0.84s cubic-bezier(0.22, 1.35, 0.36, 1); }
+
+@keyframes mk-act-zichao {
+  0%   { transform: translateY(0) scale(1, 1) rotate(0); }
+  22%  { transform: translateY(4px) scale(1.04, 0.95) rotate(-1.5deg); }
+  50%  { transform: translateY(-13px) scale(0.97, 1.04) rotate(2deg); }
+  78%  { transform: translateY(3px) scale(1.03, 0.96) rotate(-1deg); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0); }
+}
+@keyframes mk-act-sang {
+  0%   { transform: translateY(0) scale(1, 1) rotate(0); }
+  45%  { transform: translateY(15px) scale(1.03, 0.93) rotate(-2deg); }
+  100% { transform: translateY(12px) scale(1.02, 0.95) rotate(-1.4deg); }
+}
+@keyframes mk-act-mihu {
+  0%   { transform: rotate(0) translateY(0); }
+  25%  { transform: rotate(-6deg) translateY(-4px); }
+  58%  { transform: rotate(5deg) translateY(-2px); }
+  82%  { transform: rotate(-2.5deg) translateY(0); }
+  100% { transform: rotate(0) translateY(0); }
+}
+@keyframes mk-act-daqu {
+  0%   { transform: translateY(0) scale(1, 1) rotate(0); }
+  20%  { transform: translateY(-18px) scale(0.96, 1.05) rotate(-3deg); }
+  42%  { transform: translateY(2px) scale(1.04, 0.95) rotate(1deg); }
+  66%  { transform: translateY(-13px) scale(0.97, 1.04) rotate(3.5deg); }
+  86%  { transform: translateY(2px) scale(1.02, 0.98) rotate(0); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0); }
+}
+@keyframes mk-act-chaofeng {
+  0%   { transform: translateX(0) rotate(0) scale(1); }
+  35%  { transform: translateX(6px) translateY(-6px) rotate(3.5deg) scale(1.04); }
+  70%  { transform: translateX(3px) translateY(-2px) rotate(1.8deg) scale(1.02); }
+  100% { transform: translateX(0) rotate(0) scale(1); }
+}
+@keyframes mk-act-shuojiao {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  18% { transform: translateY(-9px) scale(0.98, 1.04); }
+  34% { transform: translateY(2px) scale(1.03, 0.96); }
+  52% { transform: translateY(-8px) scale(0.98, 1.04); }
+  68% { transform: translateY(2px) scale(1.03, 0.97); }
+  84% { transform: translateY(-5px) scale(0.99, 1.02); }
+}
+@keyframes mk-act-xionghen {
+  0%   { transform: translate(0, 0) scale(1); }
+  14%  { transform: translate(-6px, -6px) rotate(-2.5deg) scale(1.05); }
+  28%  { transform: translate(6px, -5px) rotate(2.5deg) scale(1.05); }
+  42%  { transform: translate(-5px, -6px) rotate(-2deg) scale(1.05); }
+  58%  { transform: translate(5px, -3px) rotate(2deg) scale(1.04); }
+  78%  { transform: translate(-2px, 0) rotate(-1deg) scale(1.01); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes mk-act-deyi {
+  0%   { transform: translateY(0) scale(1, 1) rotate(0); }
+  18%  { transform: translateY(5px) scale(1.08, 0.9); }
+  46%  { transform: translateY(-24px) scale(0.93, 1.08) rotate(-3deg); }
+  74%  { transform: translateY(4px) scale(1.06, 0.93) rotate(1.5deg); }
+  100% { transform: translateY(0) scale(1, 1) rotate(0); }
+}
+
+@media (max-width: 1260px) {
+  .mk-char-actor { width: 200px; }
+  .mk-char-actor-left { right: calc(100% - 34px); }
+  .mk-char-actor-right { left: calc(100% - 34px); }
+  .mk-char-breathe { opacity: 0.2; }
+  .mk-char-actor.is-speaking .mk-char-breathe { opacity: 0.64; }
+}
+
+@media (max-width: 992px) {
+  .mk-char-actor,
+  .mk-char,
+  .mk-char-wrap { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-char-breathe,
+  .mk-char-puppet,
+  .mk-char-bubble,
+  .mk-gloom-lines,
+  #mingku-quote .mkq-turn.mkq-turn-pop .mkq-bubble,
+  #mingku-quote .mkq-refresh.is-stepping .mkq-step-caret { animation: none !important; }
+  .mk-char-actor,
+  .mk-char-bubble,
+  .mk-char-breathe,
+  .mk-char { transition: none !important; }
 }
 
 #mingku-quote {
   width: 100%;
+  min-height: var(--mkq-card-min-height);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   -webkit-font-smoothing: antialiased;
   --mkq-card-width: 760px;
-  --mkq-card-min-height: 380px;      
-  --mkq-content-min-height: 200px;   
+  --mkq-card-min-height: 368px;
+  --mkq-content-min-height: 192px;
   --mkq-bg: #ffffff;
   --mkq-border: #dbe2ea;
   --mkq-shadow: 
@@ -73,7 +427,7 @@ html.dark #mingku-quote {
   border: 1px solid var(--mkq-border);
   border-radius: 20px;
   box-shadow: var(--mkq-shadow);
-  padding: 44px 48px 32px;
+  padding: 40px 46px 28px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -110,6 +464,88 @@ html.dark #mingku-quote {
   justify-content: center;
   align-items: center;
   margin: 10px 0 24px;
+  max-height: 276px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+@supports not selector(::-webkit-scrollbar) {
+  #mingku-quote .mkq-text-area {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(82, 164, 104, 0.35) transparent;
+  }
+  html.dark #mingku-quote .mkq-text-area {
+    scrollbar-color: rgba(164, 212, 174, 0.28) transparent;
+  }
+}
+#mingku-quote .mkq-text-area::-webkit-scrollbar {
+  width: 5px;
+}
+#mingku-quote .mkq-text-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+#mingku-quote .mkq-text-area::-webkit-scrollbar-thumb {
+  background: rgba(82, 164, 104, 0.32);
+  border-radius: 999px;
+}
+#mingku-quote .mkq-text-area::-webkit-scrollbar-thumb:hover {
+  background: rgba(82, 164, 104, 0.55);
+}
+html.dark #mingku-quote .mkq-text-area::-webkit-scrollbar-thumb {
+  background: rgba(164, 212, 174, 0.26);
+}
+#mingku-quote .mkq-text-area[data-scroll-fade="bottom"] {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 84%, transparent 100%);
+}
+#mingku-quote .mkq-text-area[data-scroll-fade="top"] {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 100%);
+}
+#mingku-quote .mkq-text-area[data-scroll-fade="both"] {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 16%, #000 84%, transparent 100%);
+}
+
+/* 长对话逐句演播剧场模式（零新增按钮，点击卡片/按钮/空格推进下一句） */
+#mingku-quote .mkq-card.is-stepping .mkq-text-area {
+  cursor: pointer;
+}
+#mingku-quote .mkq-turn.mkq-turn-hidden {
+  display: none;
+}
+#mingku-quote .mkq-turn.mkq-turn-pop.mkq-turn-other .mkq-bubble {
+  animation: mk-step-left 0.34s cubic-bezier(0.18, 0.9, 0.28, 1.06) both;
+}
+#mingku-quote .mkq-turn.mkq-turn-pop.mkq-turn-own .mkq-bubble {
+  animation: mk-step-right 0.34s cubic-bezier(0.18, 0.9, 0.28, 1.06) both;
+}
+@keyframes mk-step-left {
+  from { opacity: 0; transform: translate(-18px, 10px) scale(0.94); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes mk-step-right {
+  from { opacity: 0; transform: translate(18px, 10px) scale(0.94); }
+  to   { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+#mingku-quote .mkq-refresh.is-stepping {
+  color: var(--mkq-accent-color);
+  border-color: rgba(82, 164, 104, 0.45);
+  background: rgba(82, 164, 104, 0.08);
+}
+#mingku-quote .mkq-refresh.is-stepping .mkq-step-caret {
+  display: inline-block;
+  font-size: 11px;
+  animation: mk-caret-bob 1.2s ease-in-out infinite;
+}
+@keyframes mk-caret-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+#mingku-quote .mkq-step-count {
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.72;
 }
 
 #mingku-quote .mkq-text {
@@ -125,7 +561,7 @@ html.dark #mingku-quote {
 
 #mingku-quote .mkq-text-area:has(.mkq-turn) {
   justify-content: flex-start;
-  padding-top: 8px;
+  padding: 6px 10px 18px 2px;
 }
 
 #mingku-quote .mkq-turn {
@@ -338,8 +774,15 @@ html.dark #mingku-quote .mkq-turn-own .mkq-bubble .mkq-role {
 
 @media (max-width: 768px) {
   .mk-fullscreen-wrap {
-    padding: 0px 12px 160px;
+    margin-top: -136px;
+    padding: 8px 12px 56px;
     min-height: auto;
+  }
+  .mk-hero {
+    margin-bottom: 16px;
+  }
+  #mingku-quote .mkq-text-area {
+    max-height: 236px;
   }
   #mingku-quote {
     --mkq-card-min-height: 320px;

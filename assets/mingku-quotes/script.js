@@ -43,19 +43,21 @@
       document.body.appendChild(container);
     }
 
-    // 固定骨架，正文区与元信息由 render() 按 single/dialogue 填充
-    container.innerHTML =
-      '<div class="mkq-card">' +
-      '  <div class="mkq-quote-mark">“</div>' +
-      '  <div class="mkq-text-area"></div>' +
-      '  <div class="mkq-bottom">' +
-      '    <span class="mkq-author"></span>' +
-      '    <button class="mkq-refresh" title="换一句">' +
-      '      <span class="mkq-refresh-icon" aria-hidden="true">↻</span>' +
-      "      换一句" +
-      "    </button>" +
-      "  </div>" +
-      "</div>";
+    // 固定骨架：若页面已预渲染骨架则直接复用，避免首屏重复重建引起闪动
+    if (!container.querySelector(".mkq-card")) {
+      container.innerHTML =
+        '<div class="mkq-card">' +
+        '  <div class="mkq-quote-mark" aria-hidden="true">“</div>' +
+        '  <div class="mkq-text-area"></div>' +
+        '  <div class="mkq-bottom">' +
+        '    <span class="mkq-author"></span>' +
+        '    <button type="button" class="mkq-refresh" title="换一句">' +
+        '      <span class="mkq-refresh-icon" aria-hidden="true">↻</span>' +
+        "      换一句" +
+        "    </button>" +
+        "  </div>" +
+        "</div>";
+    }
 
     var btn = container.querySelector(".mkq-refresh");
     if (btn) {
@@ -188,6 +190,12 @@
         '<span class="mkq-source">出自于——「' + esc(entry.source || "命苦TV") + "」</span>";
     }
 
+    function notifyRendered() {
+      try {
+        document.dispatchEvent(new CustomEvent("mingku:quote", { detail: entry }));
+      } catch (e) {}
+    }
+
     // 正文与底部元信息同步切换，连点时取消上一段动画再重启，不吞点击
     var els = [area, authorEl];
     if (animate) {
@@ -199,6 +207,7 @@
       exitTimer = setTimeout(function () {
         area.innerHTML = areaHtml;
         authorEl.innerHTML = metaHtml;
+        notifyRendered();
         els.forEach(function (el) { el.classList.remove("mkq-exit"); });
         els.forEach(function (el) { el.classList.add("mkq-enter"); });
         enterTimer = setTimeout(function () {
@@ -208,6 +217,7 @@
     } else {
       area.innerHTML = areaHtml;
       authorEl.innerHTML = metaHtml;
+      notifyRendered();
     }
   }
 

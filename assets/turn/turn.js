@@ -128,7 +128,7 @@
  let paperLeaving=false
  let pendingDest=''
 
- const paperBox=()=>document.querySelector('.post-box') || document.querySelector('.missing-page .error-sheet')
+ const paperBox=()=>document.querySelector('.post-box') || document.querySelector('.missing-page .error-sheet') || document.querySelector('.mk-stage')
 
  function schedulePaper(fn,ms){
    const id=setTimeout(fn,ms)

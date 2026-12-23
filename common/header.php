@@ -37,13 +37,13 @@ $meaTurnMode = $this->is('post')
 <?php if ($meaTurnMode !== 'page' || $this->is('page')): ?>
 <style>@view-transition {navigation:auto}</style>
 <?php endif; ?>
-<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/turn/style.css?v=6'); ?>">
-<script data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=7'); ?>"></script>
+<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/turn/style.css?v=7'); ?>">
+<script data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=8'); ?>"></script>
 <?php if ($this->is('post')): ?>
-<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/style.css?v=3'); ?>">
+<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/style.css?v=4'); ?>">
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/notes.css'); ?>">
 <?php foreach (['notes','prism','code','tables','reading','gallery'] as $module): ?>
-<script defer<?= in_array($module, ['reading','gallery'], true) ? '' : ' blocking="render"' ?> src="<?php $this->options->themeUrl('assets/post/' . $module . '.js' . ($module === 'reading' ? '?v=2' : '')); ?>"></script>
+<script defer<?= in_array($module, ['reading','gallery'], true) ? '' : ' blocking="render"' ?> src="<?php $this->options->themeUrl('assets/post/' . $module . '.js' . ($module === 'reading' ? '?v=3' : '')); ?>"></script>
 <?php endforeach; ?>
 <?php endif; ?>
 <?php if ($this->is('index')): ?>
@@ -53,6 +53,9 @@ $meaTurnMode = $this->is('post')
 <?php if (!empty($mea404)): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/404/style.css'); ?>">
 <script defer src="<?php $this->options->themeUrl('assets/404/scene.js'); ?>"></script>
+<?php endif; ?>
+<?php if (!empty($meaMingku)): ?>
+<link rel="stylesheet" id="mingku-quote-theme" href="<?php $this->options->themeUrl('assets/mingku-quotes/style.css?ver=4.3.0'); ?>">
 <?php endif; ?>
 <?php if (!function_exists('themeInit') || $this->options->statistics || $this->options->footerExtra): ?>
 <script src="<?php $this->options->themeUrl('assets/js/jquery.min.js'); ?>" id="jquery-min-js"></script>
