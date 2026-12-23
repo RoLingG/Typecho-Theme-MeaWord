@@ -1,5 +1,5 @@
 (() => {
- const mode=document.currentScript?.dataset.meaTurn || 'page'
+ const mode=(document.currentScript || document.querySelector('script[data-mea-turn]'))?.dataset.meaTurn || 'page'
  const home=mode==='home'
  const post=mode==='post'
  const root=document.documentElement
@@ -103,23 +103,28 @@
   </g>
  </svg>`
 
- // Check pending unfold synchronously in <head> so the new page never flashes flat first.
+ // Check pending unfold flag (set inline in <head> or read directly when loaded sync).
  let pendingPaper=false
  let activePaper=false
  if(!reduced.matches){
-   try{
-     const raw=sessionStorage.getItem(PAPER_KEY)
-     if(raw){
-       const data=JSON.parse(raw)
-       const navType=performance.getEntriesByType?.('navigation')?.[0]?.type
-       if(data && Date.now()-data.t<PAPER_TTL && navType!=='reload'){
-         pendingPaper=true
-         activePaper=true
-         root.dataset.meaPaper='unfold'
+   if(root.dataset.meaPaper==='unfold'){
+     pendingPaper=true
+     activePaper=true
+   }else{
+     try{
+       const raw=sessionStorage.getItem(PAPER_KEY)
+       if(raw){
+         const data=JSON.parse(raw)
+         const navType=performance.getEntriesByType?.('navigation')?.[0]?.type
+         if(data && Date.now()-data.t<PAPER_TTL && navType!=='reload'){
+           pendingPaper=true
+           activePaper=true
+           root.dataset.meaPaper='unfold'
+         }
+         sessionStorage.removeItem(PAPER_KEY)
        }
-       sessionStorage.removeItem(PAPER_KEY)
-     }
-   }catch{}
+     }catch{}
+   }
  }
 
  let paperTimers=[]

@@ -25,8 +25,8 @@ try {
 <meta name='robots' content='max-image-preview:large' />
 <link rel='stylesheet' id='bootstrap-css' href='<?php $this->options->themeUrl('assets/css/bootstrap.min.css'); ?>' type='text/css' media='all' />
 <link rel='stylesheet' id='bifont-css' href='<?php $this->options->themeUrl('assets/css/bootstrap-icons.css'); ?>' type='text/css' media='all' />
-<link rel='stylesheet' id='stylecss-css' href='<?php $this->options->themeUrl('assets/css/style.css?ver=2.0.1.13'); ?>' type='text/css' media='all' />
-<?php if ($this->is('post') || $this->is('page')): ?>
+<link rel='stylesheet' id='stylecss-css' href='<?php $this->options->themeUrl('assets/css/style.css?ver=2.0.1.14'); ?>' type='text/css' media='all' />
+<?php if ($this->is('post') || ($this->is('page') && empty($meaCollection) && empty($meaMingku))): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/css/comments.css?v=7'); ?>">
 <?php endif; ?>
 <?php
@@ -38,12 +38,13 @@ $meaTurnMode = $this->is('post')
 <style>@view-transition {navigation:auto}</style>
 <?php endif; ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/turn/style.css?v=7'); ?>">
-<script data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=8'); ?>"></script>
+<script>try{if(!matchMedia('(prefers-reduced-motion:reduce)').matches){var _p=sessionStorage.getItem('meaPaperTurn');if(_p){var _d=JSON.parse(_p),_n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];if(_d&&Date.now()-_d.t<5000&&(!_n||_n.type!=='reload'))document.documentElement.dataset.meaPaper='unfold';sessionStorage.removeItem('meaPaperTurn')}}}catch{}</script>
+<script defer data-mea-turn="<?php echo $meaTurnMode; ?>" src="<?php $this->options->themeUrl('assets/turn/turn.js?v=9'); ?>"></script>
 <?php if ($this->is('post')): ?>
-<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/style.css?v=4'); ?>">
+<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/style.css?v=5'); ?>">
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/post/notes.css'); ?>">
 <?php foreach (['notes','prism','code','tables','reading','gallery'] as $module): ?>
-<script defer<?= in_array($module, ['reading','gallery'], true) ? '' : ' blocking="render"' ?> src="<?php $this->options->themeUrl('assets/post/' . $module . '.js' . ($module === 'reading' ? '?v=3' : '')); ?>"></script>
+<script defer<?= in_array($module, ['reading','gallery'], true) ? '' : ' blocking="render"' ?> src="<?php $this->options->themeUrl('assets/post/' . $module . '.js' . ($module === 'reading' ? '?v=4' : '')); ?>"></script>
 <?php endforeach; ?>
 <?php endif; ?>
 <?php if ($this->is('index')): ?>
@@ -53,6 +54,9 @@ $meaTurnMode = $this->is('post')
 <?php if (!empty($mea404)): ?>
 <link rel="stylesheet" href="<?php $this->options->themeUrl('assets/404/style.css'); ?>">
 <script defer src="<?php $this->options->themeUrl('assets/404/scene.js'); ?>"></script>
+<?php endif; ?>
+<?php if (!empty($meaCollection)): ?>
+<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/collection/style.css?v=9'); ?>">
 <?php endif; ?>
 <?php if (!empty($meaMingku)): ?>
 <link rel="stylesheet" id="mingku-quote-theme" href="<?php $this->options->themeUrl('assets/mingku-quotes/style.css?ver=4.3.0'); ?>">
@@ -89,7 +93,6 @@ $meaTurnMode = $this->is('post')
                         <?php $this->widget('Widget_Metas_Category_List')->to($categorys); ?>
                         <?php while($categorys->next()): ?>
                         <?php if ($categorys->levels === 0): ?>
-                        <?php $children = $categorys->getAllChildren($categorys->mid); ?>
                         <li id="menu-item-<?php $categorys->mid(); ?>" class="menu-item menu-item-type-taxonomy menu-item-object-category <?php if($this->is('category', $categorys->slug)): ?> current-menu-item<?php endif; ?> menu-item-<?php $categorys->mid(); ?>"><a href="<?php $categorys->permalink(); ?>"><?php $categorys->name(); ?></a></li>
                         <?php endif; ?>
                         <?php endwhile; ?>
@@ -110,7 +113,7 @@ $meaTurnMode = $this->is('post')
     <div class="collapse collapseSearch" id="collapseSearch"<?php echo ($this->is('index') && !empty($bannerIdsArr[0]))?' style="position: absolute;"':'';?>>
         <form method="GET" target="_blank" class="searchForm container"<?php if (!empty($mea404)): ?> action="<?php $this->options->index(); ?>"<?php endif; ?>>
             <input itemprop="query-input" id="search-input" type="text" name="s" required="true" autocomplete="off" placeholder="请输入关键词进行搜索...">
-            <button class="searchButton" type="submit" type="button"><i class="bi bi-search"></i></button>
+            <button class="searchButton" type="submit"><i class="bi bi-search"></i></button>
         </form>
     </div>
 </header>

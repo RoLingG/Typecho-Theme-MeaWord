@@ -34,7 +34,6 @@
                         <?php $this->widget('Widget_Metas_Category_List')->to($categorys); ?>
                         <?php while($categorys->next()): ?>
                         <?php if ($categorys->levels === 0): ?>
-                        <?php $children = $categorys->getAllChildren($categorys->mid); ?>
                         <li class="menu-item menu-item-type-taxonomy menu-item-object-category menu-item-<?php $categorys->mid(); ?>"><a href="<?php $categorys->permalink(); ?>"><?php $categorys->name(); ?></a></li>
                         <?php endif; ?>
                         <?php endwhile; ?>
@@ -56,8 +55,13 @@
     </div>
 </div>
 <button class="scrollToTopBtn" type="button" aria-label="返回顶部" title="返回顶部" inert><i class="bi bi-chevron-up"></i></button>
-<script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/bootstrap.min.js'); ?>" id="bootstrap-js"></script>
-<script src="<?php $this->options->themeUrl('assets/js/main.js?ver=2.0.1.4'); ?>" id="main-js"></script>
+<?php
+$meaNeedBsJs = !(function_exists('themeInit') && $this->options->index)
+    || ($this->is('index') && !empty(explode(',', (string)$this->options->bannerIds)[0]));
+if ($meaNeedBsJs): ?>
+<script defer src="<?php $this->options->themeUrl('assets/js/bootstrap.min.js'); ?>" id="bootstrap-js"></script>
+<?php endif; ?>
+<script defer src="<?php $this->options->themeUrl('assets/js/main.js?ver=2.0.1.5'); ?>" id="main-js"></script>
 <?php if(empty($mea404) && $this->options->needAjaxScroll && ($this->is('index')||$this->is('archive')||$this->is('category')||$this->is('tag')||$this->is('search'))):?>
 <script type="text/javascript" src="<?php $this->options->themeUrl('assets/js/ajax-scroll.js'); ?>" id="ajax-scroll-js"></script>
 <script>

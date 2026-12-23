@@ -38,9 +38,7 @@ class Meayair
     {
         $text = empty($text) ? $con : $text;
         $pattern = '/<blockquote class="block-extra block-down"\>(.*?)<\/blockquote>/s';
-        preg_match_all($pattern, $text, $matches);
-        $text = preg_replace_callback($pattern, 'replaceDownClock', $text);
-        return $text;
+        return preg_replace_callback($pattern, 'replaceDownClock', $text);
     }
     public static function editOptionsTheme()
     {
@@ -157,23 +155,23 @@ function getArchives($widget)
   );
 
   $stat = [];
-  $midShuoShuo = Helper::options() -> shuoshuo;
-  foreach ($rows as $row) {
-    $row = $widget->filter($row);
-    $isShuoshuo = 0;
-    if(!empty($midShuoShuo)){
-        $querymid = $db->select()->from('table.relationships')
-        ->where('table.relationships.cid = ?', $row["cid"]);
-
-        $mids = $db->fetchAll($querymid);
-        foreach ($mids as $mid) {
-            if($mid['mid'] == $midShuoShuo){
-                $isShuoshuo = 1;
-            }
-        }
-        if($isShuoshuo){continue;}
+  $midShuoShuo = Helper::options()->shuoshuo;
+  $shuoshuoCids = [];
+  if (!empty($midShuoShuo)) {
+    $relRows = $db->fetchAll(
+      $db->select('cid')
+        ->from('table.relationships')
+        ->where('mid = ?', $midShuoShuo)
+    );
+    foreach ($relRows as $rel) {
+      $shuoshuoCids[$rel['cid']] = true;
     }
-    
+  }
+  foreach ($rows as $row) {
+    if (isset($shuoshuoCids[$row['cid']])) {
+      continue;
+    }
+    $row = $widget->filter($row);
 
     $arr = [
       "cid" => $row["cid"],
@@ -252,6 +250,7 @@ function getNextPrev($mode, $archive, $fields_name = ''){
 }
 
 function replaceDownClock($matches){
+    $html = $matches[0];
     $string = $matches[1];
     $source_name = '？？？';
     $source_href = '';

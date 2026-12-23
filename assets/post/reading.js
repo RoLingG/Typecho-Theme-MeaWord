@@ -136,8 +136,8 @@
      if (alreadyPulled) fire()
      else { back.classList.add('is-pulling'); animatePullTo(13, 175, easeOutCubic, fire) }
    }
-   back.addEventListener('pointerenter', () => { if (!pulling && !back.classList.contains('is-dragging') && !reduce.matches) animatePullTo(3.5, 160, easeOutCubic) })
-   back.addEventListener('pointerleave', () => { if (!pulling && !back.classList.contains('is-dragging') && !reduce.matches) animatePullTo(0, 200, easeOutCubic) })
+   back.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !pulling && !back.classList.contains('is-dragging') && !reduce.matches) animatePullTo(3.5, 160, easeOutCubic) })
+   back.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !pulling && !back.classList.contains('is-dragging') && !reduce.matches) animatePullTo(0, 200, easeOutCubic) })
    back.addEventListener('click', e => {
      e.preventDefault(); e.stopImmediatePropagation()
      if (suppressClick) { suppressClick = false; return }

@@ -25,7 +25,7 @@ $(document).on('click', '#wmd-fimBlock-button', function() {
 </blockquote>
 `;
     if(start !== end) {
-      textarea.value = value.slice(0, start) + addHtml + value.slice(end);
+      textCurrent.value = value.slice(0, start) + addHtml + value.slice(end);
       textCurrent.selectionStart = start;
       textCurrent.selectionEnd = start + addHtml.length;
     } else {
@@ -54,7 +54,7 @@ $(document).on('click', '#wmd-bookBlock-button', function() {
 </blockquote>
 `;
     if(start !== end) {
-      textarea.value = value.slice(0, start) + addHtml + value.slice(end);
+      textCurrent.value = value.slice(0, start) + addHtml + value.slice(end);
       textCurrent.selectionStart = start;
       textCurrent.selectionEnd = start + addHtml.length;
     } else {
@@ -82,7 +82,7 @@ $(document).on('click', '#wmd-downBlock-button', function() {
 </blockquote>
 `;
     if(start !== end) {
-      textarea.value = value.slice(0, start) + addHtml + value.slice(end);
+      textCurrent.value = value.slice(0, start) + addHtml + value.slice(end);
       textCurrent.selectionStart = start;
       textCurrent.selectionEnd = start + addHtml.length;
     } else {
@@ -101,7 +101,7 @@ $(document).on('click', '#wmd-checked-button', function() {
   addHtml = 
 `<i class="bi bi-check-square"></i> `;
   if(start !== end) {
-    textarea.value = value.slice(0, start) + addHtml + value.slice(end);
+    textCurrent.value = value.slice(0, start) + addHtml + value.slice(end);
     textCurrent.selectionStart = start;
     textCurrent.selectionEnd = start + addHtml.length;
   } else {
@@ -120,7 +120,7 @@ $(document).on('click', '#wmd-uncheck-button', function() {
   addHtml = 
 `<i class="bi bi-square"></i> `;
   if(start !== end) {
-    textarea.value = value.slice(0, start) + addHtml + value.slice(end);
+    textCurrent.value = value.slice(0, start) + addHtml + value.slice(end);
     textCurrent.selectionStart = start;
     textCurrent.selectionEnd = start + addHtml.length;
   } else {
@@ -143,7 +143,7 @@ $(document).on('click', '#wmd-friend-button', function() {
 </blockquote>
 `;
   if(start !== end) {
-    textarea.value = value.slice(0, start) + addHtml + value.slice(end);
+    textCurrent.value = value.slice(0, start) + addHtml + value.slice(end);
     textCurrent.selectionStart = start;
     textCurrent.selectionEnd = start + addHtml.length;
   } else {
@@ -160,8 +160,6 @@ $(document).ready(function(){
   archievesTips();
   $("#template").change(function(){
     archievesTips();
-    var selectedValue = $(this).val();
-    console.log("Selected option: " + selectedValue);
   });
 });
 

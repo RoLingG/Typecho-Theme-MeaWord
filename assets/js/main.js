@@ -59,14 +59,12 @@
 
   const back = document.querySelector('.scrollToTopBtn');
   const header = document.querySelector('.headbox');
-  const toc = document.querySelector('.post-toc');
   let pending = false;
   function updateScroll() {
     pending = false;
     const fixed = scrollY > 900;
     const show = scrollY > root.clientHeight;
     header?.classList.toggle('fixednav', fixed);
-    toc?.classList.toggle('toc-scrolled', fixed);
     if (back && back.classList.contains('showBtn') !== show) {
       back.classList.toggle('showBtn', show);
       back.inert = !show;

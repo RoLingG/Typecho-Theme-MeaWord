@@ -5,7 +5,8 @@
  * @package custom
  */
 if (!defined('__TYPECHO_ROOT_DIR__')) exit;
-$this->need('common/header.php');
+$meaCollection = true;
+require __DIR__ . '/common/header.php';
 $labels = ['anime'=>'番剧', 'movie'=>'电影', 'comic'=>'漫画', 'game'=>'游戏'];
 $groups = [];
 $records = [];
@@ -37,7 +38,6 @@ $tabs = array_intersect_key($labels, $groups);
 $escape = static function ($text) { return htmlspecialchars($text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
 $valid = static function ($url) { return preg_match('~^https?://~i', $url) && filter_var($url, FILTER_VALIDATE_URL); };
 ?>
-<link rel="stylesheet" href="<?php $this->options->themeUrl('assets/collection/style.css?v=9'); ?>">
 <main class="post-loop" id="mea-shelf">
 <div class="container"><div class="post-box">
     <header class="post-box-txt">

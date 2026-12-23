@@ -46,8 +46,9 @@ require __DIR__ . '/common/header.php';
             <div class="mk-char-breathe">
                 <div class="mk-char-puppet">
                     <picture class="mk-char-wrap">
+                        <source media="(min-width: 993px)" type="image/webp" srcset="<?php $this->options->themeUrl('assets/mingku-quotes/14jiang.webp'); ?>">
                         <source media="(min-width: 993px)" srcset="<?php $this->options->themeUrl('assets/mingku-quotes/14jiang.png'); ?>">
-                        <img class="mk-char" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1080" height="1080" alt="" decoding="async" fetchpriority="low">
+                        <img class="mk-char" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="720" height="720" alt="" decoding="async" fetchpriority="low">
                     </picture>
                 </div>
             </div>
@@ -66,8 +67,9 @@ require __DIR__ . '/common/header.php';
             <div class="mk-char-breathe">
                 <div class="mk-char-puppet">
                     <picture class="mk-char-wrap">
+                        <source media="(min-width: 993px)" type="image/webp" srcset="<?php $this->options->themeUrl('assets/mingku-quotes/gudaba.webp'); ?>">
                         <source media="(min-width: 993px)" srcset="<?php $this->options->themeUrl('assets/mingku-quotes/gudaba.png'); ?>">
-                        <img class="mk-char" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1080" height="1080" alt="" decoding="async" fetchpriority="low">
+                        <img class="mk-char" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="720" height="720" alt="" decoding="async" fetchpriority="low">
                     </picture>
                 </div>
             </div>
@@ -317,6 +319,15 @@ require __DIR__ . '/common/header.php';
     const hitRadius = 26;
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let fieldW = neiTop.clientWidth || 800;
+    let fieldH = neiTop.clientHeight || 150;
+    const syncFieldSize = () => {
+      fieldW = neiTop.clientWidth || fieldW;
+      fieldH = neiTop.clientHeight || fieldH;
+    };
+    if (window.ResizeObserver) new ResizeObserver(syncFieldSize).observe(neiTop);
+    else window.addEventListener('resize', syncFieldSize, { passive: true });
+
     for (let i = 0; i < count; i++) {
       const el = document.createElement('span');
       el.className = 'km-nei-item';
@@ -324,12 +335,12 @@ require __DIR__ . '/common/header.php';
       field.appendChild(el);
       el.style.fontSize = (Math.random() * 3 + 12) + 'px';
 
-      const x = Math.random() * Math.max(80, neiTop.clientWidth - 80) + 20;
-      const y = Math.random() * Math.max(30, neiTop.clientHeight - 20) + 10;
+      const x = Math.random() * Math.max(80, fieldW - 80) + 20;
+      const y = Math.random() * Math.max(30, fieldH - 20) + 10;
       el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
 
       items.push({
-        el: el, x: x, y: y,
+        el: el, x: x, y: y, hit: false,
         baseVy: -(Math.random() * 0.3 + 0.15),
         baseVx: (Math.random() - 0.5) * 0.2,
         vx: 0, vy: 0, rot: 0, vRot: 0
@@ -356,13 +367,17 @@ require __DIR__ . '/common/header.php';
     });
 
     let rafId = 0;
+    let inView = true;
+    function startRaf() {
+      if (!rafId && !document.hidden && inView) rafId = requestAnimationFrame(render);
+    }
     function render() {
-      if (document.hidden) {
+      if (document.hidden || !inView) {
         rafId = 0;
         return;
       }
-      const width = neiTop.clientWidth;
-      const height = neiTop.clientHeight;
+      const width = fieldW;
+      const height = fieldH;
       const mouseSpeed = Math.hypot(mouse.vx, mouse.vy);
 
       items.forEach(item => {
@@ -371,14 +386,15 @@ require __DIR__ . '/common/header.php';
         const dist = Math.hypot(dx, dy);
 
         if (dist < hitRadius && mouseSpeed > 1.2) {
-          item.el.classList.add('hit');
+          if (!item.hit) { item.hit = true; item.el.classList.add('hit'); }
           const mouseAngle = Math.atan2(mouse.vy, mouse.vx);
           const hitAngle = Math.atan2(dy, dx);
           const impulse = Math.min(mouseSpeed * 0.65, 20);
           item.vx = Math.cos(mouseAngle) * impulse * 0.7 + Math.cos(hitAngle) * impulse * 0.3;
           item.vy = Math.sin(mouseAngle) * impulse * 0.7 + Math.sin(hitAngle) * impulse * 0.3;
           item.vRot = (Math.random() - 0.5) * impulse * 2.2;
-        } else {
+        } else if (item.hit) {
+          item.hit = false;
           item.el.classList.remove('hit');
         }
 
@@ -404,16 +420,20 @@ require __DIR__ . '/common/header.php';
       rafId = requestAnimationFrame(render);
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !rafId) rafId = requestAnimationFrame(render);
-    });
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(entries => {
+        inView = entries[0]?.isIntersecting ?? true;
+        if (inView) startRaf();
+      }).observe(neiTop);
+    }
+    document.addEventListener('visibilitychange', startRaf);
 
-    rafId = requestAnimationFrame(render);
+    startRaf();
   });
 })();
 </script>
 
-<script defer src="<?php $this->options->themeUrl('assets/mingku-quotes/quotes-data.js?ver=4.3.0'); ?>"></script>
+<script defer src="<?php $this->options->themeUrl('assets/mingku-quotes/quotes-data.js?ver=4.3.1'); ?>"></script>
 <script defer src="<?php $this->options->themeUrl('assets/mingku-quotes/script.js?ver=4.3.0'); ?>"></script>
 
 <?php require __DIR__ . '/common/footer.php'; ?>
